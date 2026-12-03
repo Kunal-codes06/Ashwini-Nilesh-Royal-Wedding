@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240">
+  
+  <defs>
+    <linearGradient id="gold" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#9B7532" />
+      <stop offset="35%" stop-color="#E7C98B" />
+      <stop offset="65%" stop-color="#C9A45C" />
+      <stop offset="100%" stop-color="#F6E3B4" />
+    </linearGradient>
+    <linearGradient id="goldSoft" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#E7C98B" stop-opacity="0.9" />
+      <stop offset="100%" stop-color="#8C6828" stop-opacity="0.35" />
+    </linearGradient>
+    <linearGradient id="burgundySky" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#19040B" />
+      <stop offset="45%" stop-color="#3C0716" />
+      <stop offset="80%" stop-color="#50091D" />
+      <stop offset="100%" stop-color="#260711" />
+    </linearGradient>
+    <radialGradient id="lanternGlow" cx="50%" cy="48%" r="52%">
+      <stop offset="0%" stop-color="#F6E3B4" stop-opacity="0.32" />
+      <stop offset="45%" stop-color="#C9A45C" stop-opacity="0.14" />
+      <stop offset="100%" stop-color="#260711" stop-opacity="0" />
+    </radialGradient>
+    <radialGradient id="warmAura" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#E7C98B" stop-opacity="0.4" />
+      <stop offset="60%" stop-color="#50091D" stop-opacity="0.15" />
+      <stop offset="100%" stop-color="#260711" stop-opacity="0" />
+    </radialGradient>
+    <filter id="softGlow" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="3" result="blur" />
+      <feMerge>
+        <feMergeNode in="blur" />
+        <feMergeNode in="SourceGraphic" />
+      </feMerge>
+    </filter>
+  </defs>
+
+  <circle cx="120" cy="120" r="108" fill="none" stroke="url(#gold)" stroke-width="1.2" opacity="0.6" />
+  <circle cx="120" cy="120" r="98" fill="none" stroke="url(#gold)" stroke-width="0.8" stroke-dasharray="3 4" opacity="0.5" />
+  <path d="M 120 97 Q 142.07999999999998 60.199999999999996 120 28 Q 97.92 60.199999999999996 120 97 Z" fill="none" stroke="url(#gold)" stroke-width="1.1" opacity="0.35" transform="rotate(0 120 120)" /><path d="M 120 97 Q 142.07999999999998 60.199999999999996 120 28 Q 97.92 60.199999999999996 120 97 Z" fill="none" stroke="url(#gold)" stroke-width="1.1" opacity="0.35" transform="rotate(30 120 120)" /><path d="M 120 97 Q 142.07999999999998 60.199999999999996 120 28 Q 97.92 60.199999999999996 120 97 Z" fill="none" stroke="url(#gold)" stroke-width="1.1" opacity="0.35" transform="rotate(60 120 120)" /><path d="M 120 97 Q 142.07999999999998 60.199999999999996 120 28 Q 97.92 60.199999999999996 120 97 Z" fill="none" stroke="url(#gold)" stroke-width="1.1" opacity="0.35" transform="rotate(90 120 120)" /><path d="M 120 97 Q 142.07999999999998 60.199999999999996 120 28 Q 97.92 60.199999999999996 120 97 Z" fill="none" stroke="url(#gold)" stroke-width="1.1" opacity="0.35" transform="rotate(120 120 120)" /><path d="M 120 97 Q 142.07999999999998 60.199999999999996 120 28 Q 97.92 60.199999999999996 120 97 Z" fill="none" stroke="url(#gold)" stroke-width="1.1" opacity="0.35" transform="rotate(150 120 120)" /><path d="M 120 97 Q 142.07999999999998 60.199999999999996 120 28 Q 97.92 60.199999999999996 120 97 Z" fill="none" stroke="url(#gold)" stroke-width="1.1" opacity="0.35" transform="rotate(180 120 120)" /><path d="M 120 97 Q 142.07999999999998 60.199999999999996 120 28 Q 97.92 60.199999999999996 120 97 Z" fill="none" stroke="url(#gold)" stroke-width="1.1" opacity="0.35" transform="rotate(210 120 120)" /><path d="M 120 97 Q 142.07999999999998 60.199999999999996 120 28 Q 97.92 60.199999999999996 120 97 Z" fill="none" stroke="url(#gold)" stroke-width="1.1" opacity="0.35" transform="rotate(240 120 120)" /><path d="M 120 97 Q 142.07999999999998 60.199999999999996 120 28 Q 97.92 60.199999999999996 120 97 Z" fill="none" stroke="url(#gold)" stroke-width="1.1" opacity="0.35" transform="rotate(270 120 120)" /><path d="M 120 97 Q 142.07999999999998 60.199999999999996 120 28 Q 97.92 60.199999999999996 120 97 Z" fill="none" stroke="url(#gold)" stroke-width="1.1" opacity="0.35" transform="rotate(300 120 120)" /><path d="M 120 97 Q 142.07999999999998 60.199999999999996 120 28 Q 97.92 60.199999999999996 120 97 Z" fill="none" stroke="url(#gold)" stroke-width="1.1" opacity="0.35" transform="rotate(330 120 120)" />
+  <!-- Stylized Auspicious Tilak & Ganesh Mukut / Trunk Emblem -->
+  <path d="M120 42 L134 68 L106 68 Z" fill="none" stroke="url(#gold)" stroke-width="1.8" />
+  <path d="M98 76 Q120 62 142 76" fill="none" stroke="url(#gold)" stroke-width="2" />
+  <path d="M84 96 Q70 112 88 128" fill="none" stroke="url(#gold)" stroke-width="2" />
+  <path d="M156 96 Q170 112 152 128" fill="none" stroke="url(#gold)" stroke-width="2" />
+  <path d="M98 86 Q120 74 142 86 Q146 116 126 126 Q114 134 118 152 Q122 164 138 158 Q144 154 140 146" fill="none" stroke="url(#gold)" stroke-width="2.8" stroke-linecap="round" />
+  <circle cx="120" cy="96" r="3.5" fill="#E7C98B" />
+  <path d="M96 178 Q120 192 144 178" fill="none" stroke="url(#gold)" stroke-width="1.4" opacity="0.8" />
+</svg>

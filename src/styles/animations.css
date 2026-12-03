@@ -1,0 +1,136 @@
+/* Royal Indian Wedding Animations & Keyframes */
+
+@keyframes shimmerGold {
+  0% {
+    background-position: -200% center;
+  }
+  100% {
+    background-position: 200% center;
+  }
+}
+
+@keyframes floatSlow {
+  0%,
+  100% {
+    transform: translateY(0px) rotate(0deg);
+  }
+  50% {
+    transform: translateY(-10px) rotate(1.5deg);
+  }
+}
+
+@keyframes spinMandala {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes spinMandalaReverse {
+  from {
+    transform: rotate(360deg);
+  }
+  to {
+    transform: rotate(0deg);
+  }
+}
+
+@keyframes petalDrift {
+  0% {
+    transform: translate3d(0, -10vh, 0) rotate(0deg) scale(0.9);
+    opacity: 0;
+  }
+  10% {
+    opacity: 0.78;
+  }
+  85% {
+    opacity: 0.68;
+  }
+  100% {
+    transform: translate3d(var(--petal-sway, 60px), 108vh, 0) rotate(var(--petal-spin, 320deg)) scale(1.05);
+    opacity: 0;
+  }
+}
+
+@keyframes particleTwinkle {
+  0%,
+  100% {
+    opacity: 0.15;
+    transform: translateY(0px) scale(0.8);
+  }
+  50% {
+    opacity: 0.85;
+    transform: translateY(-14px) scale(1.2);
+  }
+}
+
+@keyframes waxPulse {
+  0%,
+  100% {
+    box-shadow: 0 0 0 0 rgba(201, 164, 92, 0.35), 0 12px 28px rgba(0, 0, 0, 0.55);
+  }
+  50% {
+    box-shadow: 0 0 0 12px rgba(201, 164, 92, 0), 0 14px 32px rgba(201, 164, 92, 0.25);
+  }
+}
+
+.gold-shimmer-text {
+  background: linear-gradient(
+    110deg,
+    #c9a45c 0%,
+    #f6e3b4 28%,
+    #e7c98b 50%,
+    #c9a45c 72%,
+    #f6e3b4 100%
+  );
+  background-size: 200% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: shimmerGold 8s linear infinite;
+}
+
+.animate-float-slow {
+  animation: floatSlow 6s ease-in-out infinite;
+}
+
+.animate-mandala-slow {
+  animation: spinMandala 90s linear infinite;
+}
+
+.animate-mandala-reverse {
+  animation: spinMandalaReverse 110s linear infinite;
+}
+
+.animate-wax-pulse {
+  animation: waxPulse 2.8s ease-in-out infinite;
+}
+
+.petal-fall {
+  animation: petalDrift var(--petal-duration, 14s) linear var(--petal-delay, 0s) infinite;
+  will-change: transform, opacity;
+}
+
+.particle-glow {
+  animation: particleTwinkle var(--particle-duration, 4.5s) ease-in-out var(--particle-delay, 0s) infinite;
+  will-change: transform, opacity;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .gold-shimmer-text,
+  .animate-float-slow,
+  .animate-mandala-slow,
+  .animate-mandala-reverse,
+  .animate-wax-pulse,
+  .petal-fall,
+  .particle-glow {
+    animation: none !important;
+  }
+
+  .gold-shimmer-text {
+    color: #e7c98b;
+    background: none;
+  }
+}

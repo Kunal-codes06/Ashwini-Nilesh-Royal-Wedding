@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+  <rect width="64" height="64" rx="16" fill="#50091D" />
+  <rect x="4" y="4" width="56" height="56" rx="12" stroke="#C9A45C" stroke-width="1.5" />
+  <circle cx="32" cy="32" r="21" stroke="#E7C98B" stroke-width="1" stroke-dasharray="3 3" />
+  <path
+    d="M32 14C34.5 18.5 39 21 44 21C41 25.5 41 30.5 44 35C39 35 34.5 37.5 32 42C29.5 37.5 25 35 20 35C23 30.5 23 25.5 20 21C25 21 29.5 18.5 32 14Z"
+    stroke="#C9A45C"
+    stroke-width="1.2"
+    fill="#260711"
+  />
+  <text
+    x="32"
+    y="35"
+    text-anchor="middle"
+    fill="#E7C98B"
+    font-family="Georgia, serif"
+    font-size="13"
+    font-weight="600"
+    letter-spacing="1"
+  >
+    N&amp;A
+  </text>
+</svg>
