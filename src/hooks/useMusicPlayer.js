@@ -1,231 +1,298 @@
 import { useState, useEffect, useRef, useCallback } from 'react';
 import { weddingConfig } from '../data/weddingConfig';
 
+const YOUTUBE_IFRAME_API_URL = 'https://www.youtube.com/iframe_api';
+const PLAYER_ELEMENT_ID = 'royal-wedding-yt-player';
+
+let apiLoadPromise = null;
+
+function loadYouTubeIframeApi() {
+  if (typeof window === 'undefined') {
+    return Promise.reject(new Error('Window unavailable'));
+  }
+
+  if (window.YT && typeof window.YT.Player === 'function') {
+    return Promise.resolve(window.YT);
+  }
+
+  if (apiLoadPromise) {
+    return apiLoadPromise;
+  }
+
+  apiLoadPromise = new Promise((resolve, reject) => {
+    const previousCallback = window.onYouTubeIframeAPIReady;
+
+    window.onYouTubeIframeAPIReady = () => {
+      if (typeof previousCallback === 'function') {
+        previousCallback();
+      }
+      if (window.YT && typeof window.YT.Player === 'function') {
+        resolve(window.YT);
+      } else {
+        apiLoadPromise = null;
+        reject(new Error('YouTube IFrame API failed to initialize'));
+      }
+    };
+
+    const existingScript = document.querySelector(`script[src="${YOUTUBE_IFRAME_API_URL}"]`);
+    if (existingScript) {
+      return;
+    }
+
+    const script = document.createElement('script');
+    script.src = YOUTUBE_IFRAME_API_URL;
+    script.async = true;
+    script.onerror = () => {
+      apiLoadPromise = null;
+      reject(new Error('Failed to load YouTube IFrame API script'));
+    };
+    document.head.appendChild(script);
+  });
+
+  return apiLoadPromise;
+}
+
+function getFriendlyYouTubeError(errorCode) {
+  if (errorCode === 101 || errorCode === 150) {
+    return {
+      isEmbeddingRestricted: true,
+      message:
+        'Music could not be played here because YouTube embedding is restricted for this video.',
+    };
+  }
+  if (errorCode === 100) {
+    return {
+      isEmbeddingRestricted: false,
+      message: 'Music could not be played because this video is unavailable or private.',
+    };
+  }
+  return {
+    isEmbeddingRestricted: false,
+    message: 'Music could not be played right now. Please try again or open on YouTube.',
+  };
+}
+
 /**
- * Manages royal wedding background music playback.
- * - Strictly ensures only one audio instance plays at a time.
- * - Probes track files to gracefully disable missing MP3s (including Vite HTML fallback checks).
- * - Only starts playback after explicit user interaction.
+ * Manages user-initiated background wedding music playback using the
+ * exact configured YouTube video (https://youtu.be/2VmgpHToThI).
  */
 export function useMusicPlayer() {
-  const tracks = weddingConfig.musicTracks;
-  const audioRef = useRef(null);
+  const musicInfo = weddingConfig.backgroundMusic;
+  const playerRef = useRef(null);
+  const pendingPlayRef = useRef(false);
+  const pendingTimeoutRef = useRef(null);
+  const isMusicOnRef = useRef(true);
+  const volumeRef = useRef(0.65);
 
-  const [currentIndex, setCurrentIndex] = useState(0);
-  const currentIndexRef = useRef(0);
-  currentIndexRef.current = currentIndex;
+  const [isReady, setIsReady] = useState(false);
   const [isPlaying, setIsPlaying] = useState(false);
-  const [isMuted, setIsMuted] = useState(false);
-  const [volume, setVolume] = useState(0.55);
-  const [trackAvailability, setTrackAvailability] = useState(() =>
-    tracks.reduce((acc, track) => {
-      acc[track.id] = 'checking'; // 'checking' | 'available' | 'missing'
-      return acc;
-    }, {})
-  );
-  const [playbackError, setPlaybackError] = useState('');
+  const [isMusicOn, setIsMusicOn] = useState(true);
+  const [volume, setVolumeState] = useState(0.65);
+  const [errorMessage, setErrorMessage] = useState('');
+  const [isEmbeddingRestricted, setIsEmbeddingRestricted] = useState(false);
 
-  // Verify whether MP3 files actually exist in public/music/
+  isMusicOnRef.current = isMusicOn;
+  volumeRef.current = volume;
+
   useEffect(() => {
-    let isCancelled = false;
+    let isUnmounted = false;
 
-    async function verifyTracks() {
-      const results = await Promise.all(
-        tracks.map(async (track) => {
-          try {
-            const response = await fetch(track.src, { method: 'HEAD' });
-            const contentType = response.headers.get('content-type') || '';
-            const isValidAudio =
-              response.ok &&
-              !contentType.includes('text/html') &&
-              (contentType.includes('audio') ||
-                contentType.includes('octet-stream') ||
-                contentType === '');
+    loadYouTubeIframeApi()
+      .then((YT) => {
+        if (isUnmounted) return;
+        const containerEl = document.getElementById(PLAYER_ELEMENT_ID);
+        if (!containerEl) return;
 
-            return [track.id, isValidAudio ? 'available' : 'missing'];
-          } catch {
-            return [track.id, 'missing'];
-          }
-        })
-      );
+        playerRef.current = new YT.Player(PLAYER_ELEMENT_ID, {
+          height: '200',
+          width: '200',
+          videoId: musicInfo.videoId,
+          playerVars: {
+            autoplay: 0,
+            controls: 0,
+            disablekb: 1,
+            fs: 0,
+            iv_load_policy: 3,
+            loop: 1,
+            modestbranding: 1,
+            playlist: musicInfo.videoId,
+            playsinline: 1,
+            rel: 0,
+            origin: window.location.origin,
+          },
+          events: {
+            onReady: (event) => {
+              if (isUnmounted) return;
+              if (pendingTimeoutRef.current) {
+                window.clearTimeout(pendingTimeoutRef.current);
+                pendingTimeoutRef.current = null;
+              }
+              setIsReady(true);
+              event.target.setVolume(Math.round(volumeRef.current * 100));
 
-      if (!isCancelled) {
-        const nextStatus = Object.fromEntries(results);
-        setTrackAvailability(nextStatus);
+              if (!isMusicOnRef.current) {
+                event.target.mute();
+              } else {
+                event.target.unMute();
+              }
+
+              if (pendingPlayRef.current && isMusicOnRef.current) {
+                pendingPlayRef.current = false;
+                try {
+                  event.target.playVideo();
+                } catch {
+                  setErrorMessage('Tap Play again to start the wedding music.');
+                }
+              }
+            },
+            onStateChange: (event) => {
+              if (isUnmounted || !window.YT) return;
+              const { PlayerState } = window.YT;
+
+              if (event.data === PlayerState.PLAYING) {
+                setIsPlaying(true);
+                setErrorMessage('');
+              } else if (event.data === PlayerState.PAUSED) {
+                setIsPlaying(false);
+              } else if (event.data === PlayerState.ENDED) {
+                if (isMusicOnRef.current) {
+                  event.target.seekTo(0, true);
+                  event.target.playVideo();
+                } else {
+                  setIsPlaying(false);
+                }
+              }
+            },
+            onError: (event) => {
+              if (isUnmounted) return;
+              const parsed = getFriendlyYouTubeError(event?.data);
+              setIsPlaying(false);
+              setIsEmbeddingRestricted(parsed.isEmbeddingRestricted);
+              setErrorMessage(parsed.message);
+            },
+          },
+        });
+      })
+      .catch(() => {
+        if (isUnmounted) return;
+        setIsPlaying(false);
+        setErrorMessage(
+          'Music could not be loaded right now. Please check your connection or listen on YouTube.'
+        );
+      });
+
+    return () => {
+      isUnmounted = true;
+      if (pendingTimeoutRef.current) {
+        window.clearTimeout(pendingTimeoutRef.current);
+      }
+      if (playerRef.current && typeof playerRef.current.destroy === 'function') {
+        try {
+          playerRef.current.destroy();
+        } catch {
+          // Ignore cleanup errors
+        }
+      }
+      playerRef.current = null;
+    };
+  }, [musicInfo.videoId]);
+
+  const setVolume = useCallback((nextVol) => {
+    const clamped = Math.max(0, Math.min(1, nextVol));
+    setVolumeState(clamped);
+
+    const player = playerRef.current;
+    if (player && typeof player.setVolume === 'function') {
+      player.setVolume(Math.round(clamped * 100));
+      if (clamped > 0 && isMusicOnRef.current && typeof player.unMute === 'function') {
+        player.unMute();
       }
     }
-
-    verifyTracks();
-    return () => {
-      isCancelled = true;
-    };
-  }, [tracks]);
-
-  // Create and manage single Audio instance
-  useEffect(() => {
-    const audio = new Audio();
-    audio.loop = true;
-    audio.preload = 'none';
-    audio.volume = volume;
-    audio.muted = isMuted;
-    audioRef.current = audio;
-
-    const handleError = () => {
-      const activeTrack = tracks[currentIndexRef.current];
-      if (activeTrack) {
-        setTrackAvailability((prev) => ({
-          ...prev,
-          [activeTrack.id]: 'missing',
-        }));
-      }
-      setIsPlaying(false);
-      setPlaybackError('Audio file could not be loaded.');
-    };
-
-    const handleEnded = () => {
-      setIsPlaying(false);
-    };
-
-    audio.addEventListener('error', handleError);
-    audio.addEventListener('ended', handleEnded);
-
-    return () => {
-      audio.pause();
-      audio.src = '';
-      audio.removeEventListener('error', handleError);
-      audio.removeEventListener('ended', handleEnded);
-    };
-    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
-  // Sync volume & mute
-  useEffect(() => {
-    if (audioRef.current) {
-      audioRef.current.volume = volume;
-      audioRef.current.muted = isMuted;
-    }
-  }, [volume, isMuted]);
+  const togglePlay = useCallback(() => {
+    if (errorMessage && isEmbeddingRestricted) return;
 
-  const currentTrack = tracks[currentIndex];
-  const currentStatus = trackAvailability[currentTrack?.id] || 'checking';
-  const hasAnyAvailableTrack = Object.values(trackAvailability).some((s) => s === 'available');
-
-  const playTrackAtIndex = useCallback(
-    async (index) => {
-      const target = tracks[index];
-      const audio = audioRef.current;
-      if (!target || !audio) return;
-
-      if (trackAvailability[target.id] === 'missing') {
-        setCurrentIndex(index);
-        setIsPlaying(false);
-        setPlaybackError(`Missing file: ${target.expectedFilename}`);
-        return;
+    const player = playerRef.current;
+    if (!isReady || !player || typeof player.playVideo !== 'function') {
+      pendingPlayRef.current = true;
+      setIsMusicOn(true);
+      setErrorMessage('');
+      if (!pendingTimeoutRef.current) {
+        pendingTimeoutRef.current = window.setTimeout(() => {
+          pendingTimeoutRef.current = null;
+          if (pendingPlayRef.current) {
+            pendingPlayRef.current = false;
+            setErrorMessage(
+              'Music could not be loaded right now. Please check your connection or listen on YouTube.'
+            );
+          }
+        }, 8000);
       }
-
-      try {
-        setPlaybackError('');
-        setCurrentIndex(index);
-        audio.pause();
-        audio.src = target.src;
-        audio.currentTime = 0;
-        await audio.play();
-        setIsPlaying(true);
-      } catch {
-        setIsPlaying(false);
-        setPlaybackError(`Unable to play "${target.title}". Check ${target.expectedFilename}`);
-      }
-    },
-    [tracks, trackAvailability]
-  );
-
-  const togglePlay = useCallback(async () => {
-    const audio = audioRef.current;
-    if (!audio || !currentTrack) return;
-
-    if (currentStatus === 'missing') {
-      setPlaybackError(`Add ${currentTrack.expectedFilename} to enable this track.`);
       return;
     }
 
     if (isPlaying) {
-      audio.pause();
+      player.pauseVideo();
       setIsPlaying(false);
       return;
     }
 
-    try {
-      setPlaybackError('');
-      if (!audio.src || !audio.src.endsWith(currentTrack.src)) {
-        audio.src = currentTrack.src;
+    setErrorMessage('');
+    if (!isMusicOnRef.current) {
+      setIsMusicOn(true);
+      if (typeof player.unMute === 'function') {
+        player.unMute();
       }
-      await audio.play();
-      setIsPlaying(true);
-    } catch {
-      setIsPlaying(false);
-      setPlaybackError(`Add ${currentTrack.expectedFilename} to enable playback.`);
     }
-  }, [currentTrack, currentStatus, isPlaying]);
-
-  const nextTrack = useCallback(() => {
-    const nextIdx = (currentIndex + 1) % tracks.length;
-    if (isPlaying && trackAvailability[tracks[nextIdx].id] !== 'missing') {
-      playTrackAtIndex(nextIdx);
-    } else {
-      if (audioRef.current) audioRef.current.pause();
-      setIsPlaying(false);
-      setCurrentIndex(nextIdx);
-      setPlaybackError('');
+    if (typeof player.setVolume === 'function') {
+      player.setVolume(Math.round(volumeRef.current * 100));
     }
-  }, [currentIndex, tracks, isPlaying, trackAvailability, playTrackAtIndex]);
+    player.playVideo();
+  }, [errorMessage, isEmbeddingRestricted, isReady, isPlaying]);
 
-  const prevTrack = useCallback(() => {
-    const prevIdx = (currentIndex - 1 + tracks.length) % tracks.length;
-    if (isPlaying && trackAvailability[tracks[prevIdx].id] !== 'missing') {
-      playTrackAtIndex(prevIdx);
-    } else {
-      if (audioRef.current) audioRef.current.pause();
-      setIsPlaying(false);
-      setCurrentIndex(prevIdx);
-      setPlaybackError('');
-    }
-  }, [currentIndex, tracks, isPlaying, trackAvailability, playTrackAtIndex]);
+  const toggleMusicOnOff = useCallback(() => {
+    const player = playerRef.current;
 
-  const selectTrack = useCallback(
-    (index) => {
-      if (index === currentIndex && isPlaying) return;
-      if (trackAvailability[tracks[index]?.id] === 'missing') {
-        if (audioRef.current) audioRef.current.pause();
-        setIsPlaying(false);
-        setCurrentIndex(index);
-        setPlaybackError(`Missing file: ${tracks[index].expectedFilename}`);
-        return;
+    if (isMusicOn) {
+      // Turn Music OFF: mute and pause playback cleanly
+      pendingPlayRef.current = false;
+      setIsMusicOn(false);
+      if (player) {
+        if (typeof player.mute === 'function') player.mute();
+        if (typeof player.pauseVideo === 'function') player.pauseVideo();
       }
-      playTrackAtIndex(index);
-    },
-    [currentIndex, isPlaying, tracks, trackAvailability, playTrackAtIndex]
-  );
+      setIsPlaying(false);
+      return;
+    }
 
-  const toggleMute = useCallback(() => {
-    setIsMuted((prev) => !prev);
-  }, []);
+    // Turn Music ON: unmute and start playback if player is ready
+    setIsMusicOn(true);
+    setErrorMessage('');
+    if (!isReady || !player) {
+      pendingPlayRef.current = true;
+      return;
+    }
+    if (typeof player.unMute === 'function') player.unMute();
+    if (typeof player.setVolume === 'function') {
+      player.setVolume(Math.round(volumeRef.current * 100));
+    }
+    if (typeof player.playVideo === 'function' && !isEmbeddingRestricted) {
+      player.playVideo();
+    }
+  }, [isMusicOn, isReady, isEmbeddingRestricted]);
 
   return {
-    tracks,
-    currentIndex,
-    currentTrack,
-    currentStatus,
-    trackAvailability,
-    hasAnyAvailableTrack,
+    musicInfo,
+    playerElementId: PLAYER_ELEMENT_ID,
+    isReady,
     isPlaying,
-    isMuted,
+    isMusicOn,
     volume,
-    playbackError,
+    errorMessage,
+    isEmbeddingRestricted,
     setVolume,
     togglePlay,
-    nextTrack,
-    prevTrack,
-    selectTrack,
-    toggleMute,
+    toggleMusicOnOff,
   };
 }

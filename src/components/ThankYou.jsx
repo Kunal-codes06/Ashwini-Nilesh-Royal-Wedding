@@ -43,12 +43,12 @@ export default function ThankYou() {
           className="mx-auto my-8 h-[1px] w-32 bg-gradient-to-r from-transparent via-[#C9A45C]/75 to-transparent"
         />
 
-        <p className="font-script text-5xl text-[#E7C98B] sm:text-6xl">
+        <p className="font-display text-3xl font-semibold uppercase tracking-[0.16em] text-[#E7C98B] sm:text-4xl">
           {weddingConfig.couple.groom.firstName} &amp; {weddingConfig.couple.bride.firstName}
         </p>
 
-        <p className="mt-3 font-display text-xs uppercase tracking-[0.28em] text-[#FFF8EA]/85 sm:text-sm">
-          {weddingConfig.date.displayUpper} • {weddingConfig.venue.name}
+        <p className="mt-3 font-display text-xs uppercase tracking-[0.24em] text-[#FFF8EA]/85 sm:text-sm">
+          {weddingConfig.date.displayUpper} • {weddingConfig.date.timeDisplay} • {weddingConfig.venue.name}
         </p>
       </motion.div>
     </section>

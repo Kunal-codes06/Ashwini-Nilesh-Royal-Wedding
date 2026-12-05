@@ -1,13 +1,10 @@
 /**
  * Wedding Events Configuration
- * All event dates, timings, and venue details remain configurable here.
- * Do not invent dates or timings until finalized by the families.
+ * Displays ONLY the three confirmed royal celebrations:
+ * 1. Haldi Ceremony (Date & Venue only — no time displayed)
+ * 2. Wedding Ceremony
+ * 3. Reception Ceremony
  */
-
-export const EVENT_SCHEDULE_TBD = {
-  english: 'Date & Time Coming Soon',
-  hindi: 'तारीख और समय जल्द घोषित होंगे',
-};
 
 export const weddingEvents = [
   {
@@ -19,45 +16,12 @@ export const weddingEvents = [
     image: '/images/events/haldi.svg',
     imageAlt: 'Traditional royal Haldi ceremony setup with golden turmeric and marigold blooms',
     description:
-      'An auspicious morning bathed in golden turmeric, fragrant rose water, marigold blooms, and joyful family blessings.',
+      'An auspicious day bathed in golden turmeric, fragrant rose water, marigold blooms, and joyful family blessings.',
     hindiDescription:
-      'गेंदे के फूलों, चंदन और हल्दी के मंगल स्पर्श से सजी खुशियों भरी शुभ सुबह।',
-    /** Leave empty until finalized */
-    date: '',
+      'गेंदे के फूलों, चंदन और हल्दी के मंगल स्पर्श से सजा खुशियों भरा शुभ उत्सव।',
+    date: '10 February 2027',
     time: '',
-    venue: '',
-  },
-  {
-    id: 'mehendi',
-    titleEnglish: 'Mehendi Ceremony',
-    titleHindi: 'मेहंदी समारोह',
-    iconName: 'Sparkles',
-    accentColor: '#C9A45C',
-    image: '/images/events/mehendi.svg',
-    imageAlt: 'Royal Indian Mehendi ceremony decor with intricate henna motifs and cushions',
-    description:
-      'Intricate henna artistry, folk melodies, vibrant hues, and laughter shared beneath ornate palace canopies.',
-    hindiDescription:
-      'हाथों में रचती शुभ मेहंदी, लोकगीतों की मिठास और अपनों संग सजा उत्सव।',
-    date: '',
-    time: '',
-    venue: '',
-  },
-  {
-    id: 'sangeet',
-    titleEnglish: 'Sangeet Ceremony',
-    titleHindi: 'संगीत संध्या',
-    iconName: 'Music',
-    accentColor: '#E7C98B',
-    image: '/images/events/sangeet.svg',
-    imageAlt: 'Grand royal palace Sangeet evening illuminated with chandeliers and warm lights',
-    description:
-      'An enchanted royal evening of music, celebratory dances, and unforgettable memories with both families.',
-    hindiDescription:
-      'संगीत, नृत्य और सुरों से सजी एक यादगार शाही शाम।',
-    date: '',
-    time: '',
-    venue: '',
+    venue: 'Gandhi Ward, Pandhurna.',
   },
   {
     id: 'wedding',
@@ -71,14 +35,13 @@ export const weddingEvents = [
       'Under the sacred mandap, Nilesh & Ashwini take seven timeless vows surrounded by Vedic chants and blessings.',
     hindiDescription:
       'वैदिक मंत्रोच्चार, पावन अग्नि और बड़ों के आशीर्वाद के साथ सात जन्मों का बंधन।',
-    /** Wedding date is known (11 February 2027), while exact ceremony Muhurat timing is TBD */
     date: '11 February 2027',
-    time: '',
-    venue: 'Shendurjhana Ghat',
+    time: '11:03 AM',
+    venue: 'Deendayal Hall, Nagar Palika School No. 02, Pusla Road, Shendurjana Ghat.',
   },
   {
     id: 'reception',
-    titleEnglish: 'Reception',
+    titleEnglish: 'Reception Ceremony',
     titleHindi: 'स्वागत समारोह (रिसेप्शन)',
     iconName: 'Crown',
     accentColor: '#E7C98B',
@@ -88,8 +51,8 @@ export const weddingEvents = [
       'A regal feast and heartfelt evening celebrating the newlyweds with grace, warmth, and cherished company.',
     hindiDescription:
       'नवदंपति के सम्मान में आयोजित भव्य प्रीतिभोज एवं स्नेह मिलन समारोह।',
-    date: '',
-    time: '',
-    venue: '',
+    date: '12 February 2027',
+    time: '6:00 PM',
+    venue: 'Dhanush Evershine Lawn, Bhopal Road, Pandhurna.',
   },
 ];

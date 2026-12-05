@@ -18,10 +18,10 @@ export default function Footer({ onReplayEnvelope }) {
       <div className="mx-auto flex max-w-6xl flex-col items-center justify-between gap-8 text-center md:flex-row md:text-left">
         {/* Couple Summary */}
         <div>
-          <p className="font-script text-3xl text-[#E7C98B]">
+          <p className="font-display text-xl font-semibold uppercase tracking-[0.14em] text-[#E7C98B]">
             {weddingConfig.couple.groom.firstName} &amp; {weddingConfig.couple.bride.firstName}
           </p>
-          <p className="mt-1 font-display text-xs uppercase tracking-[0.22em] text-[#FFF8EA]/80">
+          <p className="mt-1 font-display text-xs uppercase tracking-[0.2em] text-[#FFF8EA]/80">
             {weddingConfig.date.display} • {weddingConfig.venue.name}
           </p>
           <p className="mt-1 font-hindi text-xs text-[#C9A45C]">

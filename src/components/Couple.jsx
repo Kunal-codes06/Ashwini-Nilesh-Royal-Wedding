@@ -29,7 +29,7 @@ function CouplePortraitCard({ person, direction }) {
               />
             ) : (
               <div className="flex h-full w-full flex-col items-center justify-center bg-[#260711] p-6 text-center">
-                <span className="font-script text-4xl text-[#E7C98B]">
+                <span className="font-display text-2xl font-semibold uppercase tracking-[0.14em] text-[#E7C98B]">
                   {person.firstName}
                 </span>
                 <span className="mt-2 font-display text-xs uppercase tracking-[0.2em] text-[#C9A45C]">
@@ -46,7 +46,7 @@ function CouplePortraitCard({ person, direction }) {
         {person.roleLabel}
       </p>
 
-      <h3 className="mt-2 font-script text-4xl text-[#E7C98B] sm:text-5xl">
+      <h3 className="mt-2 font-display text-2xl font-semibold uppercase tracking-[0.16em] text-[#E7C98B] sm:text-3xl">
         {person.firstName}
       </h3>
 

@@ -13,7 +13,7 @@ export default function Venue() {
 
   const mapEmbedUrl = venue.coordinates
     ? `https://maps.google.com/maps?q=${venue.coordinates.lat},${venue.coordinates.lng}&z=15&output=embed`
-    : `https://maps.google.com/maps?q=${encodeURIComponent(venue.name)}&z=13&output=embed`;
+    : `https://maps.google.com/maps?q=${encodeURIComponent(venue.address || venue.name)}&z=15&output=embed`;
 
   return (
     <section
@@ -50,7 +50,9 @@ export default function Venue() {
 
               <div className="mt-5 flex items-center gap-2.5 text-sm text-[#FFF8EA]/90">
                 <Calendar className="h-4 w-4 shrink-0 text-[#C9A45C]" />
-                <span className="font-display tracking-wider">{date.display}</span>
+                <span className="font-display tracking-wider">
+                  {date.display} • {date.timeDisplay}
+                </span>
               </div>
 
               <div className="my-5 h-[1px] w-24 bg-[#C9A45C]/45" />

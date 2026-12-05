@@ -85,7 +85,7 @@ export default function Hero() {
           <h1 className="font-display text-4xl font-semibold tracking-[0.16em] text-[#FFF8EA] sm:text-6xl md:text-7xl">
             <span className="gold-shimmer-text">NILESH</span>
           </h1>
-          <span className="my-2 font-script text-4xl text-[#E7C98B] sm:my-3 sm:text-5xl">
+          <span className="my-2 font-serif text-3xl font-semibold text-[#E7C98B] sm:my-3 sm:text-4xl">
             &amp;
           </span>
           <p className="font-display text-4xl font-semibold tracking-[0.16em] text-[#FFF8EA] sm:text-6xl md:text-7xl">
@@ -117,7 +117,7 @@ export default function Hero() {
           <div className="flex items-center gap-2 text-[#FFF8EA]">
             <Calendar className="h-4 w-4 text-[#E7C98B]" />
             <span className="font-display text-xs font-semibold tracking-[0.22em] sm:text-sm">
-              {weddingConfig.date.displayUpper}
+              {weddingConfig.date.displayUpper} • {weddingConfig.date.timeDisplay}
             </span>
           </div>
 
@@ -125,7 +125,7 @@ export default function Hero() {
 
           <div className="flex items-center gap-2 text-[#FFF8EA]">
             <MapPin className="h-4 w-4 text-[#E7C98B]" />
-            <span className="font-display text-xs font-semibold uppercase tracking-[0.22em] sm:text-sm">
+            <span className="font-display text-xs font-semibold uppercase tracking-[0.2em] sm:text-sm">
               {weddingConfig.venue.name}
             </span>
           </div>

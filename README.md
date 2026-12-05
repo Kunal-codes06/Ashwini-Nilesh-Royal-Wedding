@@ -4,8 +4,8 @@ A bilingual (Hindi + English) Indian Royal Wedding Invitation website crafted wi
 
 - **Groom:** Nilesh Rambhau Ji Sambare
 - **Bride:** Ashwini Prabhakarao Ji Vanjari
-- **Wedding Date:** 11 February 2027 (`Asia/Kolkata`)
-- **Venue:** Shendurjhana Ghat
+- **Wedding Date:** 11 February 2027 (`11:03 AM`, `Asia/Kolkata`)
+- **Venue:** Deendayal Hall, Nagar Palika School No. 02, Pusla Road, Shendurjana Ghat
 
 ---
 
@@ -53,16 +53,11 @@ Replace the temporary placeholder artworks with real photography inside:
 - `public/images/backgrounds/`
 
 ### 3. Event Dates, Timings & Venue Address
-- Update `weddingEvents` in `src/data/weddingEvents.js` once Haldi, Mehendi, Sangeet, Wedding Muhurat, and Reception schedules are finalized.
-- Update `venue.address`, `venue.coordinates`, and `venue.googleMapsUrl` in `src/data/weddingConfig.js` once the exact venue address is confirmed.
+- Update `weddingEvents` in `src/data/weddingEvents.js` for Haldi, Wedding Ceremony, and Reception Ceremony details.
+- Update `venue.address`, `venue.coordinates`, and `venue.googleMapsUrl` in `src/data/weddingConfig.js` as needed.
 
-### 4. Background Music Tracks
-Place your MP3 files in `public/music/` using these filenames:
-- `public/music/traditional-instrumental.mp3`
-- `public/music/romantic-instrumental.mp3`
-- `public/music/shehnai.mp3`
-
-Missing tracks are automatically detected and gracefully disabled in the floating music player.
+### 4. Background Music
+The floating music player uses the configured YouTube song (`https://youtu.be/2VmgpHToThI`) defined under `backgroundMusic` in `src/data/weddingConfig.js`.
 
 ---
 

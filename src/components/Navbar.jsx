@@ -50,7 +50,7 @@ export default function Navbar() {
           <span className="flex h-9 w-9 items-center justify-center rounded-full border border-[#C9A45C]/70 bg-[#50091D]/80 font-display text-xs font-semibold tracking-wider text-[#E7C98B] transition-colors group-hover:border-[#E7C98B] group-hover:bg-[#50091D]">
             N&amp;A
           </span>
-          <span className="font-script text-2xl text-[#FFF8EA] transition-colors group-hover:text-[#E7C98B] sm:text-3xl">
+          <span className="font-display text-base font-semibold uppercase tracking-[0.14em] text-[#FFF8EA] transition-colors group-hover:text-[#E7C98B] sm:text-lg">
             {weddingConfig.couple.groom.firstName} &amp; {weddingConfig.couple.bride.firstName}
           </span>
         </a>

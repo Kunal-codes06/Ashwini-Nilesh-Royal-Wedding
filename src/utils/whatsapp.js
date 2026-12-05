@@ -34,8 +34,8 @@ export function buildRsvpWhatsAppUrl({ guestName, guestCount, attendance, messag
   }
 
   lines.push(``);
-  lines.push(`Date: ${weddingConfig.date.display}`);
-  lines.push(`Venue: ${weddingConfig.venue.name}`);
+  lines.push(`Date: ${weddingConfig.date.display} | ${weddingConfig.date.timeDisplay}`);
+  lines.push(`Venue: ${weddingConfig.venue.address}`);
 
   const encodedText = encodeURIComponent(lines.join('\n'));
   return `https://wa.me/${hostNumber}?text=${encodedText}`;
@@ -56,8 +56,8 @@ export function buildShareInvitationUrl(websiteUrl) {
     ``,
     `Groom: ${weddingConfig.couple.groom.fullName}`,
     `Bride: ${weddingConfig.couple.bride.fullName}`,
-    `Date: ${weddingConfig.date.display}`,
-    `Venue: ${weddingConfig.venue.name}`,
+    `Date: ${weddingConfig.date.display} | ${weddingConfig.date.timeDisplay}`,
+    `Venue: ${weddingConfig.venue.address}`,
     ``,
     `With the blessings of our elders, you are cordially invited:`,
     currentUrl,

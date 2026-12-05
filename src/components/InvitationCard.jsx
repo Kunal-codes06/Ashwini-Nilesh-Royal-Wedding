@@ -2,12 +2,55 @@ import React, { useState } from 'react';
 import { motion } from 'framer-motion';
 import { Download, Share2, Link2, Check } from 'lucide-react';
 import { weddingConfig } from '../data/weddingConfig';
+import { weddingEvents } from '../data/weddingEvents';
 import { buildShareInvitationUrl } from '../utils/whatsapp';
 import SectionHeading from './SectionHeading';
 
 /**
- * Generates a high-resolution (1080x1440) Royal Burgundy & Antique Gold
- * Wedding Invitation Card PNG using HTML5 Canvas for universal browser compatibility.
+ * Draws a subtle decorative floral lotus corner ornament on the Canvas card.
+ */
+function drawCornerFloral(ctx, x, y, scaleX, scaleY) {
+  ctx.save();
+  ctx.translate(x, y);
+  ctx.scale(scaleX, scaleY);
+
+  ctx.strokeStyle = 'rgba(176, 114, 134, 0.55)';
+  ctx.fillStyle = 'rgba(244, 194, 210, 0.45)';
+  ctx.lineWidth = 1.6;
+
+  const petals = [
+    [0, 0, 26, -12, 46, 0, 26, 12],
+    [0, 0, 12, -26, 0, -46, -12, -26],
+    [0, 0, 28, -24, 38, -38, 24, -28],
+  ];
+
+  for (const [x0, y0, cx1, cy1, ex, ey, cx2, cy2] of petals) {
+    ctx.beginPath();
+    ctx.moveTo(x0, y0);
+    ctx.quadraticCurveTo(cx1, cy1, ex, ey);
+    ctx.quadraticCurveTo(cx2, cy2, x0, y0);
+    ctx.fill();
+    ctx.stroke();
+  }
+
+  ctx.fillStyle = 'rgba(176, 132, 56, 0.72)';
+  ctx.beginPath();
+  ctx.arc(0, 0, 4.5, 0, Math.PI * 2);
+  ctx.fill();
+  ctx.beginPath();
+  ctx.arc(54, 0, 2.5, 0, Math.PI * 2);
+  ctx.fill();
+  ctx.beginPath();
+  ctx.arc(0, 54, 2.5, 0, Math.PI * 2);
+  ctx.fill();
+
+  ctx.restore();
+}
+
+/**
+ * Generates a high-resolution (1080x1620) Soft Pastel Pink (#FCE4EC)
+ * Wedding Invitation Card PNG with pure black (#000000) royal serif typography
+ * and complete Haldi, Wedding, and Reception schedules.
  */
 async function generateRoyalInvitationPng() {
   if (document.fonts?.ready) {
@@ -15,120 +58,167 @@ async function generateRoyalInvitationPng() {
   }
 
   const width = 1080;
-  const height = 1440;
+  const height = 1620;
   const canvas = document.createElement('canvas');
   canvas.width = width;
   canvas.height = height;
   const ctx = canvas.getContext('2d');
 
-  // Deep royal burgundy radial background
-  const bgGrad = ctx.createRadialGradient(width / 2, height * 0.42, 80, width / 2, height / 2, 920);
-  bgGrad.addColorStop(0, '#6B0D28');
-  bgGrad.addColorStop(0.55, '#50091D');
-  bgGrad.addColorStop(1, '#260711');
+  // Soft pastel pink (#FCE4EC) subtle luxury card background
+  const bgGrad = ctx.createRadialGradient(width / 2, height * 0.36, 90, width / 2, height / 2, 980);
+  bgGrad.addColorStop(0, '#FFF1F6');
+  bgGrad.addColorStop(0.55, '#FCE4EC');
+  bgGrad.addColorStop(1, '#F7D4E0');
   ctx.fillStyle = bgGrad;
   ctx.fillRect(0, 0, width, height);
 
-  // Outer & Inner Golden Ornamental Borders
-  const goldGrad = ctx.createLinearGradient(0, 0, width, height);
-  goldGrad.addColorStop(0, '#B88D44');
-  goldGrad.addColorStop(0.5, '#E7C98B');
-  goldGrad.addColorStop(1, '#C9A45C');
-
-  ctx.strokeStyle = goldGrad;
-  ctx.lineWidth = 5;
-  ctx.strokeRect(42, 42, width - 84, height - 84);
-
-  ctx.lineWidth = 2;
-  ctx.strokeRect(62, 62, width - 124, height - 124);
-
-  // Mughal Arch Outline
+  // Subtle watermark floral mandala behind couple header
   ctx.save();
-  ctx.strokeStyle = 'rgba(231, 201, 139, 0.42)';
-  ctx.lineWidth = 2.5;
+  ctx.translate(width / 2, 470);
+  ctx.strokeStyle = 'rgba(186, 128, 147, 0.16)';
+  ctx.lineWidth = 1.5;
+  for (let i = 0; i < 16; i++) {
+    ctx.rotate((Math.PI * 2) / 16);
+    ctx.beginPath();
+    ctx.ellipse(0, -140, 30, 92, 0, 0, Math.PI * 2);
+    ctx.stroke();
+  }
+  ctx.restore();
+
+  // Outer & Inner Ornamental Borders complementing #FCE4EC
+  const borderGrad = ctx.createLinearGradient(0, 0, width, height);
+  borderGrad.addColorStop(0, '#A87832');
+  borderGrad.addColorStop(0.5, '#C99B4B');
+  borderGrad.addColorStop(1, '#9E6E2B');
+
+  ctx.strokeStyle = borderGrad;
+  ctx.lineWidth = 5;
+  ctx.strokeRect(44, 44, width - 88, height - 88);
+
+  ctx.strokeStyle = 'rgba(176, 114, 134, 0.65)';
+  ctx.lineWidth = 2;
+  ctx.strokeRect(64, 64, width - 128, height - 128);
+
+  // Four Corner Floral Decorations (safely inside inner border)
+  drawCornerFloral(ctx, 84, 84, 1, -1);
+  drawCornerFloral(ctx, width - 84, 84, -1, -1);
+  drawCornerFloral(ctx, 84, height - 84, 1, 1);
+  drawCornerFloral(ctx, width - 84, height - 84, -1, 1);
+
+  // Traditional Mughal Arch Outline
+  ctx.save();
+  ctx.strokeStyle = 'rgba(168, 120, 50, 0.42)';
+  ctx.lineWidth = 2.2;
   ctx.beginPath();
-  ctx.moveTo(130, 1310);
-  ctx.lineTo(130, 420);
-  ctx.quadraticCurveTo(130, 210, 340, 190);
-  ctx.quadraticCurveTo(450, 175, 540, 115);
-  ctx.quadraticCurveTo(630, 175, 740, 190);
-  ctx.quadraticCurveTo(950, 210, 950, 420);
-  ctx.lineTo(950, 1310);
+  ctx.moveTo(106, 1510);
+  ctx.lineTo(106, 395);
+  ctx.quadraticCurveTo(106, 200, 326, 180);
+  ctx.quadraticCurveTo(445, 165, 540, 108);
+  ctx.quadraticCurveTo(635, 165, 754, 180);
+  ctx.quadraticCurveTo(974, 200, 974, 395);
+  ctx.lineTo(974, 1510);
   ctx.closePath();
   ctx.stroke();
   ctx.restore();
 
-  // Top Sacred Invocation
+  // All Typography strictly in Pure Black (#000000) — Royal Serif (no cursive)
   ctx.textAlign = 'center';
-  ctx.fillStyle = '#E7C98B';
-  ctx.font = '600 30px "Noto Serif Devanagari", Georgia, serif';
-  ctx.fillText(weddingConfig.sacredInvocation, width / 2, 265);
+  ctx.fillStyle = '#000000';
 
-  ctx.fillStyle = '#FFF8EA';
-  ctx.font = '500 22px "Cinzel", Georgia, serif';
-  ctx.fillText('ROYAL WEDDING INVITATION', width / 2, 330);
+  // Top Sacred Invocation
+  ctx.font = '600 28px "Noto Serif Devanagari", Georgia, serif';
+  ctx.fillText(weddingConfig.sacredInvocation, width / 2, 240, width - 220);
 
-  // Divider Line
-  ctx.strokeStyle = '#C9A45C';
-  ctx.lineWidth = 1.5;
+  ctx.font = '600 20px "Cinzel", Georgia, serif';
+  ctx.fillText('ROYAL WEDDING INVITATION', width / 2, 296, width - 220);
+
+  // Ornamental Divider Line with Center Diamond
+  ctx.strokeStyle = 'rgba(168, 120, 50, 0.8)';
+  ctx.lineWidth = 1.6;
   ctx.beginPath();
-  ctx.moveTo(350, 365);
-  ctx.lineTo(730, 365);
+  ctx.moveTo(330, 332);
+  ctx.lineTo(520, 332);
+  ctx.moveTo(560, 332);
+  ctx.lineTo(750, 332);
   ctx.stroke();
 
-  // Couple Names (Groom First)
-  ctx.fillStyle = '#E7C98B';
-  ctx.font = '400 104px "Great Vibes", Georgia, cursive';
-  ctx.fillText(weddingConfig.couple.groom.firstName, width / 2, 500);
+  ctx.fillStyle = '#B8863B';
+  ctx.beginPath();
+  ctx.moveTo(540, 322);
+  ctx.lineTo(550, 332);
+  ctx.lineTo(540, 342);
+  ctx.lineTo(530, 332);
+  ctx.closePath();
+  ctx.fill();
 
-  ctx.fillStyle = '#C9A45C';
-  ctx.font = '400 62px "Great Vibes", Georgia, cursive';
-  ctx.fillText('&', width / 2, 575);
+  // Couple First Names (Groom First, Royal Serif — no cursive)
+  ctx.fillStyle = '#000000';
+  ctx.font = '700 66px "Cinzel", "Playfair Display", Georgia, serif';
+  ctx.fillText(weddingConfig.couple.groom.firstName.toUpperCase(), width / 2, 412, width - 220);
 
-  ctx.fillStyle = '#E7C98B';
-  ctx.font = '400 104px "Great Vibes", Georgia, cursive';
-  ctx.fillText(weddingConfig.couple.bride.firstName, width / 2, 670);
+  ctx.font = '600 38px "Playfair Display", "Cormorant Garamond", Georgia, serif';
+  ctx.fillText('&', width / 2, 464);
 
-  // Full Names (Groom First)
-  ctx.fillStyle = '#FFF8EA';
-  ctx.font = '500 24px "Cinzel", Georgia, serif';
-  ctx.fillText(weddingConfig.couple.groom.fullName, width / 2, 745, width - 200);
-  ctx.fillText(weddingConfig.couple.bride.fullName, width / 2, 785, width - 200);
+  ctx.font = '700 66px "Cinzel", "Playfair Display", Georgia, serif';
+  ctx.fillText(weddingConfig.couple.bride.firstName.toUpperCase(), width / 2, 532, width - 220);
+
+  // Full Names (Groom First, Pure Black)
+  ctx.font = '600 23px "Cinzel", Georgia, serif';
+  ctx.fillText(`Groom: ${weddingConfig.couple.groom.fullName}`, width / 2, 598, width - 220);
+  ctx.fillText(`Bride: ${weddingConfig.couple.bride.fullName}`, width / 2, 636, width - 220);
 
   // Auspicious Hindi Title
-  ctx.fillStyle = '#E7C98B';
-  ctx.font = '600 34px "Noto Serif Devanagari", serif';
-  ctx.fillText(weddingConfig.auspiciousTitleHindi, width / 2, 860, width - 200);
+  ctx.font = '700 32px "Noto Serif Devanagari", serif';
+  ctx.fillText(weddingConfig.auspiciousTitleHindi, width / 2, 698, width - 220);
 
-  // Invitation Messages
-  ctx.fillStyle = 'rgba(255, 248, 234, 0.92)';
-  ctx.font = '400 26px "Cormorant Garamond", Georgia, serif';
-  ctx.fillText('With the blessings of the Almighty and our elders,', width / 2, 930, width - 200);
-  ctx.fillText('we cordially invite you to grace our wedding celebration.', width / 2, 968, width - 200);
+  // English & Hindi Invitation Messages
+  ctx.font = '500 24px "Cormorant Garamond", Georgia, serif';
+  ctx.fillText('With the blessings of the Almighty and our elders,', width / 2, 752, width - 220);
+  ctx.fillText('we cordially invite you to grace our wedding celebration.', width / 2, 786, width - 220);
 
-  ctx.fillStyle = '#E7C98B';
-  ctx.font = '400 23px "Noto Serif Devanagari", serif';
-  ctx.fillText('ईश्वर की असीम कृपा एवं बड़ों के आशीर्वाद से निलेश एवं अश्विनी के शुभ विवाह में सादर आमंत्रण।', width / 2, 1030, width - 220);
+  ctx.font = '500 21px "Noto Serif Devanagari", serif';
+  ctx.fillText('ईश्वर की असीम कृपा एवं बड़ों के आशीर्वाद से', width / 2, 838, width - 220);
+  ctx.fillText('निलेश एवं अश्विनी के शुभ विवाह में सादर आमंत्रण।', width / 2, 872, width - 220);
 
-  // Date & Venue Box
-  ctx.strokeStyle = 'rgba(201, 164, 92, 0.65)';
-  ctx.fillStyle = 'rgba(38, 7, 17, 0.65)';
-  ctx.lineWidth = 2;
-  ctx.fillRect(210, 1085, width - 420, 145);
-  ctx.strokeRect(210, 1085, width - 420, 145);
+  // Helper to draw a ceremony box cleanly
+  const drawCeremonyBox = (y, boxHeight, heading, lines) => {
+    ctx.fillStyle = 'rgba(255, 255, 255, 0.56)';
+    ctx.strokeStyle = 'rgba(168, 120, 50, 0.72)';
+    ctx.lineWidth = 1.8;
+    ctx.fillRect(145, y, width - 290, boxHeight);
+    ctx.strokeRect(145, y, width - 290, boxHeight);
 
-  ctx.fillStyle = '#E7C98B';
-  ctx.font = '600 30px "Cinzel", Georgia, serif';
-  ctx.fillText(weddingConfig.date.displayUpper, width / 2, 1148);
+    ctx.fillStyle = '#000000';
+    ctx.font = '700 22px "Cinzel", Georgia, serif';
+    ctx.fillText(heading, width / 2, y + 42, width - 330);
 
-  ctx.fillStyle = '#FFF8EA';
-  ctx.font = '500 26px "Cinzel", Georgia, serif';
-  ctx.fillText(weddingConfig.venue.name.toUpperCase(), width / 2, 1198);
+    ctx.font = '600 21px "Cormorant Garamond", Georgia, serif';
+    lines.forEach((line, idx) => {
+      ctx.fillText(line, width / 2, y + 82 + idx * 32, width - 330);
+    });
+  };
+
+  // 1. Haldi (Date & Venue ONLY — NO time)
+  drawCeremonyBox(915, 118, 'HALDI  •  10 FEBRUARY 2027', [
+    'Venue: Gandhi Ward, Pandhurna.',
+  ]);
+
+  // 2. Wedding (Date, Time & Complete Venue Address)
+  drawCeremonyBox(1055, 152, 'WEDDING  •  11 FEBRUARY 2027  |  11:03 AM', [
+    'Venue: Deendayal Hall, Nagar Palika School No. 02,',
+    'Pusla Road, Shendurjana Ghat.',
+  ]);
+
+  // 3. Reception (Date, Time & Complete Venue Address)
+  drawCeremonyBox(1229, 152, 'RECEPTION  •  12 FEBRUARY 2027  |  6:00 PM', [
+    'Venue: Dhanush Evershine Lawn, Bhopal Road,',
+    'Pandhurna.',
+  ]);
 
   // Tagline Footer
-  ctx.fillStyle = '#C9A45C';
-  ctx.font = 'italic 24px "Cormorant Garamond", Georgia, serif';
-  ctx.fillText(weddingConfig.tagline, width / 2, 1280);
+  ctx.fillStyle = '#000000';
+  ctx.font = 'italic 600 24px "Cormorant Garamond", Georgia, serif';
+  ctx.fillText(weddingConfig.tagline, width / 2, 1455, width - 240);
 
   return new Promise((resolve) => {
     canvas.toBlob((blob) => resolve(blob), 'image/png');
@@ -136,7 +226,9 @@ async function generateRoyalInvitationPng() {
 }
 
 /**
- * Downloadable & Shareable Digital Royal Wedding Invitation Card Section.
+ * Downloadable & Shareable Digital Wedding Invitation Card Section.
+ * Card surface uses soft pastel pink (#FCE4EC), pure black (#000000) non-cursive
+ * royal serif typography, and full Haldi, Wedding, and Reception schedules.
  */
 export default function InvitationCard() {
   const [isDownloading, setIsDownloading] = useState(false);
@@ -167,7 +259,6 @@ export default function InvitationCard() {
       setCopied(true);
       window.setTimeout(() => setCopied(false), 2600);
     } catch {
-      // Fallback for older webviews
       const input = document.createElement('input');
       input.value = window.location.href;
       document.body.appendChild(input);
@@ -191,63 +282,191 @@ export default function InvitationCard() {
           eyebrow="Keepsake E-Card • डिजिटल आमंत्रण पत्रिका"
           title="Digital Invitation Card"
           hindiTitle="शाही निमंत्रण पत्र"
-          subtitle="Save our royal invitation keepsake or share this celebration with family & friends."
+          subtitle="Save our invitation keepsake or share this celebration with family & friends."
         />
 
-        {/* Digital Invitation Card Preview */}
+        {/* Digital Invitation Card Preview (Soft Pastel Pink #FCE4EC + Pure Black #000000) */}
         <motion.div
           initial={{ opacity: 0, y: 24 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, amount: 0.2 }}
           transition={{ duration: 0.75 }}
-          className="relative mx-auto max-w-xl overflow-hidden rounded-[28px] border-2 border-[#C9A45C]/75 bg-[radial-gradient(circle_at_top,#6B0D28_0%,#50091D_50%,#260711_100%)] p-6 text-center shadow-[0_25px_70px_rgba(0,0,0,0.65)] sm:p-10"
+          className="relative mx-auto max-w-xl overflow-hidden rounded-[28px] border-[3px] border-[#B8863B] bg-[#FCE4EC] bg-[radial-gradient(circle_at_top,#FFF2F6_0%,#FCE4EC_60%,#F7D4E0_100%)] p-6 text-center text-[#000000] shadow-[0_25px_70px_rgba(0,0,0,0.6)] sm:p-10"
         >
-          {/* Inner Golden Ornamental Frame */}
+          {/* Inner Ornamental Rose-Gold Double Frame */}
           <div
             aria-hidden="true"
-            className="pointer-events-none absolute inset-3 rounded-[20px] border border-[#E7C98B]/40"
+            className="pointer-events-none absolute inset-3 rounded-[20px] border border-[#B07286]/60"
+          />
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-[18px] rounded-[16px] border border-[#B8863B]/45"
           />
 
-          <div className="relative z-10 py-3">
-            <p className="font-hindi text-sm font-medium text-[#E7C98B] sm:text-base">
+          {/* Subtle Floral Corner Ornaments */}
+          <svg
+            aria-hidden="true"
+            viewBox="0 0 64 64"
+            className="pointer-events-none absolute top-5 left-5 h-10 w-10 text-[#B07286]/65 sm:h-12 sm:w-12"
+            fill="none"
+          >
+            <path
+              d="M6 6 C18 8, 28 18, 30 30 C18 28, 8 18, 6 6 Z"
+              fill="rgba(244,194,210,0.55)"
+              stroke="currentColor"
+              strokeWidth="1.2"
+            />
+            <path
+              d="M6 6 C22 6, 36 10, 44 18 C30 20, 16 16, 6 6 Z"
+              fill="rgba(244,194,210,0.4)"
+              stroke="#B8863B"
+              strokeWidth="1"
+            />
+            <path
+              d="M6 6 C6 22, 10 36, 18 44 C20 30, 16 16, 6 6 Z"
+              fill="rgba(244,194,210,0.4)"
+              stroke="#B8863B"
+              strokeWidth="1"
+            />
+          </svg>
+          <svg
+            aria-hidden="true"
+            viewBox="0 0 64 64"
+            className="pointer-events-none absolute top-5 right-5 h-10 w-10 -scale-x-100 text-[#B07286]/65 sm:h-12 sm:w-12"
+            fill="none"
+          >
+            <path
+              d="M6 6 C18 8, 28 18, 30 30 C18 28, 8 18, 6 6 Z"
+              fill="rgba(244,194,210,0.55)"
+              stroke="currentColor"
+              strokeWidth="1.2"
+            />
+            <path
+              d="M6 6 C22 6, 36 10, 44 18 C30 20, 16 16, 6 6 Z"
+              fill="rgba(244,194,210,0.4)"
+              stroke="#B8863B"
+              strokeWidth="1"
+            />
+            <path
+              d="M6 6 C6 22, 10 36, 18 44 C20 30, 16 16, 6 6 Z"
+              fill="rgba(244,194,210,0.4)"
+              stroke="#B8863B"
+              strokeWidth="1"
+            />
+          </svg>
+          <svg
+            aria-hidden="true"
+            viewBox="0 0 64 64"
+            className="pointer-events-none absolute bottom-5 left-5 h-10 w-10 -scale-y-100 text-[#B07286]/65 sm:h-12 sm:w-12"
+            fill="none"
+          >
+            <path
+              d="M6 6 C18 8, 28 18, 30 30 C18 28, 8 18, 6 6 Z"
+              fill="rgba(244,194,210,0.55)"
+              stroke="currentColor"
+              strokeWidth="1.2"
+            />
+            <path
+              d="M6 6 C22 6, 36 10, 44 18 C30 20, 16 16, 6 6 Z"
+              fill="rgba(244,194,210,0.4)"
+              stroke="#B8863B"
+              strokeWidth="1"
+            />
+            <path
+              d="M6 6 C6 22, 10 36, 18 44 C20 30, 16 16, 6 6 Z"
+              fill="rgba(244,194,210,0.4)"
+              stroke="#B8863B"
+              strokeWidth="1"
+            />
+          </svg>
+          <svg
+            aria-hidden="true"
+            viewBox="0 0 64 64"
+            className="pointer-events-none absolute right-5 bottom-5 h-10 w-10 -scale-x-100 -scale-y-100 text-[#B07286]/65 sm:h-12 sm:w-12"
+            fill="none"
+          >
+            <path
+              d="M6 6 C18 8, 28 18, 30 30 C18 28, 8 18, 6 6 Z"
+              fill="rgba(244,194,210,0.55)"
+              stroke="currentColor"
+              strokeWidth="1.2"
+            />
+            <path
+              d="M6 6 C22 6, 36 10, 44 18 C30 20, 16 16, 6 6 Z"
+              fill="rgba(244,194,210,0.4)"
+              stroke="#B8863B"
+              strokeWidth="1"
+            />
+            <path
+              d="M6 6 C6 22, 10 36, 18 44 C20 30, 16 16, 6 6 Z"
+              fill="rgba(244,194,210,0.4)"
+              stroke="#B8863B"
+              strokeWidth="1"
+            />
+          </svg>
+
+          <div className="relative z-10 px-2 py-4 text-[#000000]">
+            <p className="font-hindi text-sm font-semibold text-[#000000] sm:text-base">
               {weddingConfig.sacredInvocation}
             </p>
-            <p className="mt-2 font-display text-[11px] uppercase tracking-[0.3em] text-[#FFF8EA]/80">
+            <p className="mt-2 font-display text-[11px] font-semibold uppercase tracking-[0.28em] text-[#000000]">
               Royal Wedding Invitation
             </p>
 
-            <div className="mx-auto my-5 h-[1px] w-28 bg-gradient-to-r from-transparent via-[#C9A45C] to-transparent" />
+            {/* Ornamental Floral Divider */}
+            <div aria-hidden="true" className="mx-auto my-5 flex items-center justify-center gap-2.5">
+              <span className="h-[1px] w-14 bg-[#B8863B]/75" />
+              <span className="h-2 w-2 rotate-45 bg-[#B8863B]" />
+              <span className="h-[1px] w-14 bg-[#B8863B]/75" />
+            </div>
 
-            <h3 className="font-script text-5xl text-[#E7C98B] sm:text-6xl">
-              {weddingConfig.couple.groom.firstName} &amp; {weddingConfig.couple.bride.firstName}
+            {/* Couple Names (Groom First, Royal Serif — Non-Cursive, Pure Black) */}
+            <h3 className="flex flex-col items-center font-display text-3xl font-bold uppercase tracking-[0.16em] text-[#000000] sm:text-4xl">
+              <span>{weddingConfig.couple.groom.firstName}</span>
+              <span className="my-1 font-serif text-2xl font-semibold">&amp;</span>
+              <span>{weddingConfig.couple.bride.firstName}</span>
             </h3>
 
-            <p className="mt-3 font-display text-xs tracking-[0.12em] text-[#FFF8EA]/90 sm:text-sm">
-              {weddingConfig.couple.groom.fullName}
-              <span className="mx-2 text-[#C9A45C]">•</span>
-              {weddingConfig.couple.bride.fullName}
-            </p>
+            <div className="mt-4 flex flex-col items-center justify-center gap-1 font-display text-xs font-semibold tracking-[0.08em] text-[#000000] sm:text-sm">
+              <span>Groom: {weddingConfig.couple.groom.fullName}</span>
+              <span>Bride: {weddingConfig.couple.bride.fullName}</span>
+            </div>
 
-            <p className="mt-4 font-hindi text-xl font-medium text-[#E7C98B]">
+            <p className="mt-4 font-hindi text-xl font-bold text-[#000000]">
               {weddingConfig.auspiciousTitleHindi}
             </p>
 
-            <p className="mx-auto mt-4 max-w-md font-serif text-base italic leading-relaxed text-[#FFF8EA]/90 sm:text-lg">
+            <p className="mx-auto mt-3 max-w-md font-serif text-base font-medium leading-relaxed text-[#000000] sm:text-lg">
               With the blessings of the Almighty and our elders, we cordially invite you to grace
               our wedding celebration.
             </p>
-            <p className="mx-auto mt-2 max-w-md font-hindi text-sm leading-relaxed text-[#E7C98B]/90">
-              ईश्वर की असीम कृपा एवं बड़ों के आशीर्वाद से निलेश एवं अश्विनी के शुभ विवाह में सादर आमंत्रण।
+            <p className="mx-auto mt-2 max-w-md font-hindi text-sm font-medium leading-relaxed text-[#000000]">
+              ईश्वर की असीम कृपा एवं बड़ों के आशीर्वाद से
+              <br />
+              निलेश एवं अश्विनी के शुभ विवाह में सादर आमंत्रण।
             </p>
 
-            <div className="mx-auto mt-6 max-w-sm rounded-2xl border border-[#C9A45C]/55 bg-[#260711]/75 px-5 py-4">
-              <p className="font-display text-sm font-semibold tracking-[0.22em] text-[#E7C98B]">
-                {weddingConfig.date.displayUpper}
-              </p>
-              <p className="mt-1 font-display text-xs uppercase tracking-[0.2em] text-[#FFF8EA]/90">
-                {weddingConfig.venue.name}
-              </p>
+            {/* Three Confirmed Ceremonies (Haldi without time, Wedding, Reception) */}
+            <div className="mx-auto mt-6 space-y-3 text-[#000000]">
+              {weddingEvents.map((ev) => (
+                <div
+                  key={ev.id}
+                  className="rounded-2xl border border-[#B8863B]/75 bg-white/55 px-4 py-3.5 text-[#000000] shadow-sm"
+                >
+                  <p className="font-display text-xs font-bold uppercase tracking-[0.16em] text-[#000000] sm:text-sm">
+                    {ev.titleEnglish.replace(' Ceremony', '')}: {ev.date}
+                    {ev.time ? ` | ${ev.time}` : ''}
+                  </p>
+                  <p className="mt-1 font-serif text-sm font-semibold leading-snug text-[#000000] sm:text-base">
+                    Venue: {ev.venue}
+                  </p>
+                </div>
+              ))}
             </div>
+
+            <p className="mt-5 font-serif text-sm font-semibold italic text-[#000000]">
+              {weddingConfig.tagline}
+            </p>
           </div>
         </motion.div>
 

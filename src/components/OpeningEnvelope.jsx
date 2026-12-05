@@ -112,7 +112,7 @@ export default function OpeningEnvelope({ isOpen, onComplete }) {
                 <p className="font-hindi text-base font-semibold text-[#50091D] sm:text-lg">
                   {weddingConfig.auspiciousTitleHindi}
                 </p>
-                <h1 className="mt-1 font-script text-4xl text-[#50091D] sm:text-5xl">
+                <h1 className="mt-2 font-display text-2xl font-semibold uppercase tracking-[0.14em] text-[#50091D] sm:text-3xl">
                   {weddingConfig.couple.groom.firstName} &amp; {weddingConfig.couple.bride.firstName}
                 </h1>
                 <div className="my-2 h-[1px] w-24 bg-[#C9A45C]/70" />
@@ -229,7 +229,7 @@ export default function OpeningEnvelope({ isOpen, onComplete }) {
 
             {/* Couple Name & Primary Open CTA */}
             <div className="mt-7 text-center sm:mt-8">
-              <p className="font-script text-4xl text-[#E7C98B] sm:text-5xl">
+              <p className="font-display text-2xl font-semibold uppercase tracking-[0.16em] text-[#E7C98B] sm:text-3xl">
                 {weddingConfig.couple.groom.firstName} &amp; {weddingConfig.couple.bride.firstName}
               </p>
               <p className="mt-1 font-hindi text-sm text-[#FFF8EA]/80 sm:text-base">

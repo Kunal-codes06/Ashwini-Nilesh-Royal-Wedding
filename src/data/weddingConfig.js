@@ -36,36 +36,28 @@ export const weddingConfig = {
   date: {
     display: '11 February 2027',
     displayUpper: '11 FEBRUARY 2027',
+    timeDisplay: '11:03 AM',
     hindiDisplay: '11 फरवरी 2027',
     /** ISO 8601 date-time in venue local timezone (Asia/Kolkata = UTC+05:30) */
-    isoTarget: '2027-02-11T00:00:00+05:30',
+    isoTarget: '2027-02-11T11:03:00+05:30',
     timezone: 'Asia/Kolkata',
     postWeddingMessage: 'The Celebration Has Begun!',
     postWeddingHindi: 'शुभ विवाह उत्सव प्रारंभ हो चुका है!',
   },
 
   venue: {
-    name: 'Shendurjhana Ghat',
-    hindiName: 'शेंदुरजना घाट',
-    /**
-     * Leave address empty until the exact venue hall/street address is finalized.
-     * Update this field once confirmed.
-     */
-    address: '',
-    /**
-     * Leave coordinates null until exact latitude/longitude are available.
-     * Example: { lat: 21.xxxx, lng: 78.xxxx }
-     */
+    name: 'Deendayal Hall, Shendurjana Ghat',
+    shortName: 'Shendurjana Ghat',
+    hindiName: 'दीनदयाल हॉल, शेंदुरजना घाट',
+    address:
+      'Deendayal Hall, Nagar Palika School No. 02, Pusla Road, Shendurjana Ghat.',
     coordinates: null,
-    /**
-     * Google Maps destination URL. Defaults to a search query for Shendurjhana Ghat.
-     * Replace with an exact Google Maps place link once finalized.
-     */
-    googleMapsUrl: 'https://www.google.com/maps/search/?api=1&query=Shendurjhana+Ghat',
+    googleMapsUrl:
+      'https://www.google.com/maps/search/?api=1&query=Deendayal+Hall+Nagar+Palika+School+No+02+Pusla+Road+Shendurjana+Ghat',
     description:
-      'Set amidst serene heritage surroundings, Shendurjhana Ghat awaits to welcome our beloved family and friends for this sacred union.',
+      'Join our families at Deendayal Hall in Shendurjana Ghat as Nilesh & Ashwini unite in this sacred royal wedding ceremony.',
     hindiDescription:
-      'अपनों के स्नेह और आशीर्वाद के साथ, शेंदुरजना घाट पर इस पावन परिणय उत्सव में आपका हार्दिक स्वागत है।',
+      'अपनों के स्नेह और आशीर्वाद के साथ, दीनदयाल हॉल, शेंदुरजना घाट पर इस पावन परिणय उत्सव में आपका हार्दिक स्वागत है।',
   },
 
   /**
@@ -104,32 +96,13 @@ export const weddingConfig = {
     royalMandala: '/images/decorations/royal-mandala.svg',
   },
 
-  musicTracks: [
-    {
-      id: 'traditional-instrumental',
-      title: 'Traditional Indian Instrumental',
-      hindiTitle: 'पारंपरिक भारतीय वाद्य संगीत',
-      subtitle: 'Sitar & Flute Serenity',
-      src: '/music/traditional-instrumental.mp3',
-      expectedFilename: 'public/music/traditional-instrumental.mp3',
-    },
-    {
-      id: 'romantic-instrumental',
-      title: 'Romantic Instrumental',
-      hindiTitle: 'मधुर रोमांटिक धुन',
-      subtitle: 'Soft Royal Melodies',
-      src: '/music/romantic-instrumental.mp3',
-      expectedFilename: 'public/music/romantic-instrumental.mp3',
-    },
-    {
-      id: 'shehnai',
-      title: 'Traditional Shehnai',
-      hindiTitle: 'मंगल शहनाई वादन',
-      subtitle: 'Auspicious Wedding Notes',
-      src: '/music/shehnai.mp3',
-      expectedFilename: 'public/music/shehnai.mp3',
-    },
-  ],
+  backgroundMusic: {
+    youtubeUrl: 'https://youtu.be/2VmgpHToThI',
+    videoId: '2VmgpHToThI',
+    title: 'Royal Wedding Music',
+    hindiTitle: 'शुभ विवाह संगीत',
+    subtitle: 'Tap Play to listen',
+  },
 
   navigation: [
     { label: 'Home', hindiLabel: 'मुख्य पृष्ठ', href: '#hero' },

@@ -1,13 +1,11 @@
 import React, { useState } from 'react';
 import { motion } from 'framer-motion';
-import { Sun, Sparkles, Music, Flame, Crown, Clock, MapPin } from 'lucide-react';
-import { weddingEvents, EVENT_SCHEDULE_TBD } from '../data/weddingEvents';
+import { Sun, Flame, Crown, Calendar, Clock, MapPin, Sparkles } from 'lucide-react';
+import { weddingEvents } from '../data/weddingEvents';
 import SectionHeading from './SectionHeading';
 
 const ICON_MAP = {
   Sun,
-  Sparkles,
-  Music,
   Flame,
   Crown,
 };
@@ -15,9 +13,6 @@ const ICON_MAP = {
 function EventCard({ event, index }) {
   const [imageError, setImageError] = useState(false);
   const IconComponent = ICON_MAP[event.iconName] || Sparkles;
-
-  const hasExactDate = Boolean(event.date);
-  const hasExactTime = Boolean(event.time);
 
   return (
     <motion.article
@@ -67,41 +62,27 @@ function EventCard({ event, index }) {
           {event.hindiDescription}
         </p>
 
-        {/* Schedule Block — never invents unconfirmed timings */}
+        {/* Event Date, Optional Time (omitted for Haldi), and Full Venue Address */}
         <div className="mt-auto pt-5">
-          <div className="rounded-2xl border border-[#C9A45C]/30 bg-[#1E040D]/70 p-4 text-sm">
-            {hasExactDate && hasExactTime ? (
-              <div className="space-y-1.5 text-[#FFF8EA]">
-                <p className="flex items-center gap-2 font-display text-xs tracking-wider text-[#E7C98B]">
-                  <Clock className="h-4 w-4 shrink-0" />
-                  <span>
-                    {event.date} • {event.time}
-                  </span>
+          <div className="space-y-2.5 rounded-2xl border border-[#C9A45C]/35 bg-[#1E040D]/75 p-4 text-sm text-[#FFF8EA]">
+            <div className="flex flex-wrap items-center gap-x-4 gap-y-1.5">
+              <p className="flex items-center gap-2 font-display text-xs font-semibold tracking-wider text-[#E7C98B]">
+                <Calendar className="h-4 w-4 shrink-0" />
+                <span>{event.date}</span>
+              </p>
+
+              {event.time && (
+                <p className="flex items-center gap-1.5 font-display text-xs font-semibold tracking-wider text-[#FFF8EA]">
+                  <Clock className="h-4 w-4 shrink-0 text-[#C9A45C]" />
+                  <span>{event.time}</span>
                 </p>
-                {event.venue && (
-                  <p className="flex items-center gap-2 text-xs text-[#FFF8EA]/80">
-                    <MapPin className="h-4 w-4 shrink-0 text-[#C9A45C]" />
-                    <span>{event.venue}</span>
-                  </p>
-                )}
-              </div>
-            ) : (
-              <div className="space-y-1">
-                {hasExactDate && (
-                  <p className="font-display text-xs font-semibold uppercase tracking-[0.18em] text-[#FFF8EA]">
-                    {event.date}
-                    {event.venue ? ` • ${event.venue}` : ''}
-                  </p>
-                )}
-                <p className="flex items-center gap-2 font-display text-xs uppercase tracking-[0.15em] text-[#E7C98B]">
-                  <Clock className="h-3.5 w-3.5 shrink-0" />
-                  <span>{EVENT_SCHEDULE_TBD.english}</span>
-                </p>
-                <p className="font-hindi text-xs text-[#C9A45C]">
-                  {EVENT_SCHEDULE_TBD.hindi}
-                </p>
-              </div>
-            )}
+              )}
+            </div>
+
+            <p className="flex items-start gap-2 text-xs leading-relaxed text-[#FFF8EA]/90 sm:text-sm">
+              <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-[#C9A45C]" />
+              <span>{event.venue}</span>
+            </p>
           </div>
         </div>
       </div>
@@ -110,7 +91,7 @@ function EventCard({ event, index }) {
 }
 
 /**
- * Wedding Celebrations & Ceremonies Section.
+ * Wedding Celebrations & Ceremonies Section (Haldi, Wedding, Reception).
  */
 export default function WeddingEvents() {
   return (
@@ -123,7 +104,7 @@ export default function WeddingEvents() {
           eyebrow="Royal Festivities • मांगलिक कार्यक्रम"
           title="Wedding Ceremonies"
           hindiTitle="विवाह उत्सव के कार्यक्रम"
-          subtitle="Five sacred celebrations woven together in love, music, and tradition."
+          subtitle="Three sacred celebrations woven together in love, blessings, and tradition."
         />
 
         <div className="grid grid-cols-1 gap-7 md:grid-cols-2 lg:grid-cols-3">
