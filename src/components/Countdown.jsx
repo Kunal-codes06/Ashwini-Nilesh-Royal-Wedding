@@ -8,6 +8,81 @@ import SectionHeading from './SectionHeading';
 const AUTO_REVEAL_THRESHOLD = 0.45; // 45% scratched
 
 /**
+ * Ornate Royal Palace Velvet Curtain & Carved Gold Doors Unveil Overlay.
+ * Parts smoothly left and right from the center when the countdown is revealed,
+ * never blocking user interaction or scrolling.
+ */
+function RoyalPalaceDoors({ onFinished }) {
+  useEffect(() => {
+    const timerId = window.setTimeout(() => {
+      onFinished();
+    }, 1500);
+    return () => window.clearTimeout(timerId);
+  }, [onFinished]);
+
+  return (
+    <div
+      aria-hidden="true"
+      style={{ perspective: '1100px' }}
+      className="pointer-events-none absolute inset-0 z-20 flex overflow-hidden rounded-2xl select-none"
+    >
+      {/* Left Royal Velvet & Gold Carved Door */}
+      <motion.div
+        initial={{ x: '0%', rotateY: 0, opacity: 1 }}
+        animate={{ x: '-104%', rotateY: -18, opacity: [1, 1, 0.85] }}
+        transition={{ duration: 1.25, ease: [0.22, 1, 0.36, 1] }}
+        style={{ transformOrigin: 'left center' }}
+        className="relative h-full w-1/2 overflow-hidden border-r-2 border-[#E7C98B]/85 bg-[linear-gradient(90deg,#260711_0%,#50091D_35%,#680D27_65%,#3E0716_100%)] shadow-[12px_0_32px_rgba(0,0,0,0.65)]"
+      >
+        {/* Subtle Velvet Drape Vertical Pleats */}
+        <div
+          className="absolute inset-0 opacity-35"
+          style={{
+            backgroundImage:
+              'repeating-linear-gradient(90deg, rgba(0,0,0,0.35) 0px, rgba(0,0,0,0.35) 14px, rgba(231,201,139,0.08) 28px, rgba(0,0,0,0.28) 42px)',
+          }}
+        />
+        {/* Inner Gold Arch Filigree Trim */}
+        <div className="absolute inset-3 rounded-l-xl border border-[#C9A45C]/55" />
+        {/* Brass Palace Door Ring Handle */}
+        <div className="absolute top-1/2 right-4 flex -translate-y-1/2 items-center gap-1.5">
+          <span className="h-7 w-7 rounded-full border-2 border-[#E7C98B] bg-[#260711]/85 shadow-[0_0_16px_rgba(231,201,139,0.5)]" />
+        </div>
+      </motion.div>
+
+      {/* Right Royal Velvet & Gold Carved Door */}
+      <motion.div
+        initial={{ x: '0%', rotateY: 0, opacity: 1 }}
+        animate={{ x: '104%', rotateY: 18, opacity: [1, 1, 0.85] }}
+        transition={{ duration: 1.25, ease: [0.22, 1, 0.36, 1] }}
+        style={{ transformOrigin: 'right center' }}
+        className="relative h-full w-1/2 overflow-hidden border-l-2 border-[#E7C98B]/85 bg-[linear-gradient(270deg,#260711_0%,#50091D_35%,#680D27_65%,#3E0716_100%)] shadow-[-12px_0_32px_rgba(0,0,0,0.65)]"
+      >
+        <div
+          className="absolute inset-0 opacity-35"
+          style={{
+            backgroundImage:
+              'repeating-linear-gradient(90deg, rgba(0,0,0,0.35) 0px, rgba(0,0,0,0.35) 14px, rgba(231,201,139,0.08) 28px, rgba(0,0,0,0.28) 42px)',
+          }}
+        />
+        <div className="absolute inset-3 rounded-r-xl border border-[#C9A45C]/55" />
+        <div className="absolute top-1/2 left-4 flex -translate-y-1/2 items-center gap-1.5">
+          <span className="h-7 w-7 rounded-full border-2 border-[#E7C98B] bg-[#260711]/85 shadow-[0_0_16px_rgba(231,201,139,0.5)]" />
+        </div>
+      </motion.div>
+
+      {/* Center Golden Light Seam as Doors Part */}
+      <motion.div
+        initial={{ opacity: 0.95, scaleY: 0.4, scaleX: 1 }}
+        animate={{ opacity: 0, scaleY: 1.15, scaleX: 6 }}
+        transition={{ duration: 0.85, ease: 'easeOut' }}
+        className="absolute inset-y-0 left-1/2 w-2 -translate-x-1/2 bg-gradient-to-b from-transparent via-[#F6E3B4] to-transparent blur-[2px]"
+      />
+    </div>
+  );
+}
+
+/**
  * Draws the antique gold scratch foil coating onto the canvas.
  */
 function paintGoldScratchFoil(canvas) {
@@ -19,7 +94,6 @@ function paintGoldScratchFoil(canvas) {
   ctx.globalCompositeOperation = 'source-over';
   ctx.clearRect(0, 0, width, height);
 
-  // Rich brushed antique gold base gradient
   const grad = ctx.createLinearGradient(0, 0, width, height);
   grad.addColorStop(0, '#9E7630');
   grad.addColorStop(0.22, '#E7C98B');
@@ -29,7 +103,6 @@ function paintGoldScratchFoil(canvas) {
   ctx.fillStyle = grad;
   ctx.fillRect(0, 0, width, height);
 
-  // Subtle diagonal metallic foil grain lines
   ctx.save();
   ctx.strokeStyle = 'rgba(255, 248, 234, 0.14)';
   ctx.lineWidth = 1;
@@ -41,7 +114,6 @@ function paintGoldScratchFoil(canvas) {
   }
   ctx.restore();
 
-  // Inner embossed royal border
   ctx.save();
   ctx.strokeStyle = 'rgba(80, 9, 29, 0.35)';
   ctx.lineWidth = 2;
@@ -51,7 +123,6 @@ function paintGoldScratchFoil(canvas) {
   ctx.strokeRect(18, 18, width - 36, height - 36);
   ctx.restore();
 
-  // Faint royal mandala motif in center of foil
   const cx = width / 2;
   const cy = height / 2;
   const radius = Math.min(width, height) * 0.32;
@@ -73,7 +144,6 @@ function paintGoldScratchFoil(canvas) {
   }
   ctx.restore();
 
-  // Engraved invitation text on gold foil
   ctx.save();
   ctx.textAlign = 'center';
   ctx.textBaseline = 'middle';
@@ -89,13 +159,13 @@ function paintGoldScratchFoil(canvas) {
 
 /**
  * Interactive Scratch-to-Reveal Wedding Countdown Section.
- * Supports desktop mouse, mobile touch (preventing accidental scrolling),
- * automatic reveal at 45% scratch progress, and an accessible Reveal button.
+ * Unveils via Royal Palace Velvet Doors parting + Golden Mandala Bloom behind the countdown.
  */
 export default function Countdown() {
   const { days, hours, minutes, seconds, isCelebrationStarted } = useCountdown();
 
   const [isRevealed, setIsRevealed] = useState(false);
+  const [doorsAnimating, setDoorsAnimating] = useState(false);
   const [scratchedPercent, setScratchedPercent] = useState(0);
 
   const containerRef = useRef(null);
@@ -104,6 +174,7 @@ export default function Countdown() {
   const lastPointRef = useRef(null);
   const lastMeasureTimeRef = useRef(0);
   const hasStartedScratchingRef = useRef(false);
+  const hasTriggeredDoorsRef = useRef(false);
 
   const units = [
     { label: 'Days', hindiLabel: 'दिन', value: days },
@@ -112,7 +183,25 @@ export default function Countdown() {
     { label: 'Seconds', hindiLabel: 'सेकंड', value: seconds },
   ];
 
-  // Size canvas cleanly to match the countdown card container
+  const triggerReveal = useCallback(() => {
+    isDrawingRef.current = false;
+    setIsRevealed(true);
+
+    if (!hasTriggeredDoorsRef.current) {
+      hasTriggeredDoorsRef.current = true;
+      const prefersReduced =
+        typeof window !== 'undefined' &&
+        window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      if (!prefersReduced) {
+        setDoorsAnimating(true);
+      }
+    }
+  }, []);
+
+  const handleDoorsFinished = useCallback(() => {
+    setDoorsAnimating(false);
+  }, []);
+
   useEffect(() => {
     if (isRevealed) return undefined;
 
@@ -121,7 +210,6 @@ export default function Countdown() {
     if (!container || !canvas) return undefined;
 
     const initCanvasSize = () => {
-      // Avoid wiping an in-progress scratch if browser chrome resizes on mobile scroll
       if (hasStartedScratchingRef.current && canvas.width > 0 && canvas.height > 0) {
         return;
       }
@@ -158,7 +246,6 @@ export default function Countdown() {
     const { width, height } = canvas;
     const imageData = ctx.getImageData(0, 0, width, height).data;
 
-    // Sample every 8th pixel (step = 32 bytes) for fast 60fps mobile performance
     let transparentPixels = 0;
     let sampledPixels = 0;
     for (let i = 3; i < imageData.length; i += 32) {
@@ -174,10 +261,9 @@ export default function Countdown() {
     setScratchedPercent(pct);
 
     if (ratio >= AUTO_REVEAL_THRESHOLD) {
-      isDrawingRef.current = false;
-      setIsRevealed(true);
+      triggerReveal();
     }
-  }, []);
+  }, [triggerReveal]);
 
   const getPointerPosition = (e) => {
     const canvas = canvasRef.current;
@@ -301,40 +387,68 @@ export default function Countdown() {
           whileInView={{ opacity: 1, scale: 1 }}
           viewport={{ once: true, amount: 0.2 }}
           transition={{ duration: 0.7 }}
-          className="royal-burgundy-panel royal-gold-border relative mx-auto max-w-3xl overflow-hidden rounded-3xl p-4 sm:p-7"
+          className={`royal-burgundy-panel royal-gold-border relative mx-auto max-w-3xl overflow-hidden rounded-3xl p-4 transition-shadow duration-700 sm:p-7 ${
+            isRevealed ? 'revealed-countdown-glow' : ''
+          }`}
         >
           {/* Corner Royal Filigree Accents */}
           <span
             aria-hidden="true"
-            className="pointer-events-none absolute top-3 left-3 z-20 h-6 w-6 rounded-tl-lg border-t-2 border-l-2 border-[#E7C98B]/75"
+            className="pointer-events-none absolute top-3 left-3 z-30 h-6 w-6 rounded-tl-lg border-t-2 border-l-2 border-[#E7C98B]/75"
           />
           <span
             aria-hidden="true"
-            className="pointer-events-none absolute top-3 right-3 z-20 h-6 w-6 rounded-tr-lg border-t-2 border-r-2 border-[#E7C98B]/75"
+            className="pointer-events-none absolute top-3 right-3 z-30 h-6 w-6 rounded-tr-lg border-t-2 border-r-2 border-[#E7C98B]/75"
           />
           <span
             aria-hidden="true"
-            className="pointer-events-none absolute bottom-3 left-3 z-20 h-6 w-6 rounded-bl-lg border-b-2 border-l-2 border-[#E7C98B]/75"
+            className="pointer-events-none absolute bottom-3 left-3 z-30 h-6 w-6 rounded-bl-lg border-b-2 border-l-2 border-[#E7C98B]/75"
           />
           <span
             aria-hidden="true"
-            className="pointer-events-none absolute right-3 bottom-3 z-20 h-6 w-6 rounded-br-lg border-r-2 border-b-2 border-[#E7C98B]/75"
+            className="pointer-events-none absolute right-3 bottom-3 z-30 h-6 w-6 rounded-br-lg border-r-2 border-b-2 border-[#E7C98B]/75"
           />
 
-          {/* Scratchable Surface + Live Countdown Underneath */}
+          {/* Scratchable Surface + Palace Doors + Mandala Bloom + Live Countdown */}
           <div
             ref={containerRef}
-            className="relative overflow-hidden rounded-2xl border border-[#C9A45C]/45 bg-[#20050E]/90 p-5 sm:p-8"
+            className={`relative overflow-hidden rounded-2xl border bg-[#20050E]/95 p-5 transition-colors duration-700 sm:p-8 ${
+              isRevealed ? 'border-[#E7C98B]/75' : 'border-[#C9A45C]/45'
+            }`}
           >
+            {/* Golden Mandala Bloom Behind Revealed Countdown */}
+            {isRevealed && (
+              <motion.div
+                aria-hidden="true"
+                initial={{ opacity: 0, scale: 0.45 }}
+                animate={{ opacity: 0.24, scale: 1 }}
+                transition={{ duration: 1.4, ease: [0.22, 1, 0.36, 1] }}
+                className="pointer-events-none absolute inset-0 flex items-center justify-center overflow-hidden"
+              >
+                <img
+                  src={weddingConfig.images.royalMandala}
+                  alt=""
+                  className="animate-mandala-slow h-[340px] w-[340px] sm:h-[440px] sm:w-[440px]"
+                />
+              </motion.div>
+            )}
+
+            {/* Warm Golden Palace Glow Inside Revealed Container */}
+            {isRevealed && (
+              <motion.div
+                aria-hidden="true"
+                initial={{ opacity: 0 }}
+                animate={{ opacity: 1 }}
+                transition={{ duration: 1.0 }}
+                className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_center,rgba(231,201,139,0.18)_0%,transparent_72%)]"
+              />
+            )}
+
+            {/* Royal Palace Velvet Curtains / Doors Parting on Reveal */}
+            {doorsAnimating && <RoyalPalaceDoors onFinished={handleDoorsFinished} />}
+
             {/* Live Updating Countdown Layer (Always Running Underneath) */}
-            <motion.div
-              animate={
-                isRevealed
-                  ? { scale: [0.97, 1.02, 1], opacity: 1 }
-                  : { scale: 1, opacity: 1 }
-              }
-              transition={{ duration: 0.65, ease: 'easeOut' }}
-            >
+            <div className="relative z-[1]">
               {isCelebrationStarted ? (
                 <div className="py-6">
                   <Sparkles className="mx-auto h-8 w-8 text-[#E7C98B]" />
@@ -347,10 +461,24 @@ export default function Countdown() {
                 </div>
               ) : (
                 <div className="grid grid-cols-2 gap-3.5 sm:grid-cols-4 sm:gap-5">
-                  {units.map((unit) => (
-                    <div
+                  {units.map((unit, idx) => (
+                    <motion.div
                       key={unit.label}
-                      className="flex flex-col items-center justify-center rounded-2xl border border-[#C9A45C]/40 bg-[#50091D]/65 px-3 py-5 shadow-inner sm:py-7"
+                      animate={
+                        isRevealed
+                          ? { scale: [0.88, 1.04, 1], opacity: 1 }
+                          : { scale: 1, opacity: 1 }
+                      }
+                      transition={{
+                        duration: 0.75,
+                        delay: isRevealed ? 0.25 + idx * 0.08 : 0,
+                        ease: [0.22, 1, 0.36, 1],
+                      }}
+                      className={`flex flex-col items-center justify-center rounded-2xl border px-3 py-5 shadow-inner backdrop-blur-xs transition-colors duration-700 sm:py-7 ${
+                        isRevealed
+                          ? 'border-[#E7C98B]/65 bg-[#50091D]/78'
+                          : 'border-[#C9A45C]/40 bg-[#50091D]/65'
+                      }`}
                     >
                       <span className="font-display text-3xl font-semibold tracking-wider text-[#E7C98B] tabular-nums sm:text-5xl">
                         {String(unit.value).padStart(2, '0')}
@@ -361,11 +489,11 @@ export default function Countdown() {
                       <span className="mt-1 font-hindi text-xs text-[#C9A45C]">
                         {unit.hindiLabel}
                       </span>
-                    </div>
+                    </motion.div>
                   ))}
                 </div>
               )}
-            </motion.div>
+            </div>
 
             {/* Antique Gold Interactive HTML5 Scratch Canvas Overlay */}
             <AnimatePresence>
@@ -374,8 +502,8 @@ export default function Countdown() {
                   key="scratch-gold-canvas"
                   ref={canvasRef}
                   initial={{ opacity: 1 }}
-                  exit={{ opacity: 0, scale: 1.04 }}
-                  transition={{ duration: 0.55, ease: 'easeOut' }}
+                  exit={{ opacity: 0 }}
+                  transition={{ duration: 0.35, ease: 'easeOut' }}
                   onPointerDown={handlePointerDown}
                   onPointerMove={handlePointerMove}
                   onPointerUp={handlePointerUp}
@@ -395,18 +523,21 @@ export default function Countdown() {
                 key="countdown-revealed-banner"
                 initial={{ opacity: 0, y: 12 }}
                 animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.55, delay: 0.1 }}
-                className="mt-5 flex flex-col items-center gap-1"
+                transition={{ duration: 0.65, delay: 0.45, ease: 'easeOut' }}
+                className="mt-6 flex flex-col items-center gap-1.5"
               >
                 <div className="inline-flex items-center gap-2 text-[#E7C98B]">
-                  <Sparkles className="h-4 w-4" />
+                  <Sparkles className="h-4 w-4 shrink-0" />
                   <p className="font-display text-sm font-semibold uppercase tracking-[0.18em] sm:text-base">
                     Our Special Day Is Getting Closer!
                   </p>
-                  <Sparkles className="h-4 w-4" />
+                  <Sparkles className="h-4 w-4 shrink-0" />
                 </div>
                 <p className="font-hindi text-base font-medium text-[#FFF8EA]/90">
                   हमारा खास दिन नजदीक आ रहा है!
+                </p>
+                <p className="mt-1 font-display text-lg font-semibold uppercase tracking-[0.22em] text-[#E7C98B] sm:text-xl">
+                  NILESH &amp; ASHWINI
                 </p>
               </motion.div>
             ) : (
@@ -424,7 +555,7 @@ export default function Countdown() {
 
                 <button
                   type="button"
-                  onClick={() => setIsRevealed(true)}
+                  onClick={triggerReveal}
                   className="inline-flex items-center gap-2 rounded-full border border-[#E7C98B]/75 bg-gradient-to-r from-[#B88D44] via-[#E7C98B] to-[#C9A45C] px-5 py-2.5 font-display text-xs font-bold uppercase tracking-[0.16em] text-[#260711] shadow-[0_6px_20px_rgba(201,164,92,0.28)] transition-transform hover:scale-[1.03] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#FFF8EA]"
                 >
                   <Eye className="h-4 w-4" />

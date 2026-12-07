@@ -8,7 +8,6 @@ import Couple from './components/Couple';
 import Countdown from './components/Countdown';
 import WeddingEvents from './components/WeddingEvents';
 import Venue from './components/Venue';
-import RSVP from './components/RSVP';
 import InvitationCard from './components/InvitationCard';
 import ThankYou from './components/ThankYou';
 import Footer from './components/Footer';
@@ -70,7 +69,6 @@ export default function App() {
           <Countdown />
           <WeddingEvents />
           <Venue />
-          <RSVP />
           <InvitationCard />
           <ThankYou />
         </main>

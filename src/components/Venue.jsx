@@ -18,7 +18,7 @@ export default function Venue() {
   return (
     <section
       id="venue"
-      className="relative overflow-hidden bg-gradient-to-b from-[#260711] via-[#3A0717] to-[#260711] px-4 py-20 sm:px-6 sm:py-24"
+      className="royal-damask-bg relative overflow-hidden px-4 py-20 sm:px-6 sm:py-24"
     >
       <div className="mx-auto max-w-6xl">
         <SectionHeading

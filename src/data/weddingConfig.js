@@ -17,8 +17,9 @@ export const weddingConfig = {
       fullName: 'Nilesh Rambhau Ji Sambare',
       hindiName: 'निलेश रामभाऊ जी सांबरे',
       roleLabel: 'The Groom • वर',
-      photo: '/images/couple/groom-placeholder.svg',
-      alt: 'Portrait of Groom Nilesh Rambhau Ji Sambare in traditional royal sherwani',
+      photo: '/images/couple/groom.jpg',
+      photoPosition: 'object-[50%_18%]',
+      alt: 'Portrait of Groom Nilesh Rambhau Ji Sambare',
       blessingNote: 'Dignity, strength, and a gentle heart.',
     },
     bride: {
@@ -26,8 +27,9 @@ export const weddingConfig = {
       fullName: 'Ashwini Prabhakarao Ji Vanjari',
       hindiName: 'अश्विनी प्रभाकरराव जी वंजारी',
       roleLabel: 'The Bride • वधू',
-      photo: '/images/couple/bride-placeholder.svg',
-      alt: 'Portrait of Bride Ashwini Prabhakarao Ji Vanjari in traditional royal bridal attire',
+      photo: '/images/couple/bride.jpg',
+      photoPosition: 'object-[50%_12%]',
+      alt: 'Portrait of Bride Ashwini Prabhakarao Ji Vanjari',
       blessingNote: 'Grace, warmth, and timeless radiance.',
     },
     monogram: 'N & A',
@@ -58,16 +60,6 @@ export const weddingConfig = {
       'Join our families at Deendayal Hall in Shendurjana Ghat as Nilesh & Ashwini unite in this sacred royal wedding ceremony.',
     hindiDescription:
       'अपनों के स्नेह और आशीर्वाद के साथ, दीनदयाल हॉल, शेंदुरजना घाट पर इस पावन परिणय उत्सव में आपका हार्दिक स्वागत है।',
-  },
-
-  /**
-   * Host WhatsApp number for RSVP submissions (digits with country code, no '+' or spaces).
-   * Example for India: '919876543210'
-   * Leave empty ('') until ready; the RSVP section will gracefully guide configuration.
-   */
-  whatsapp: {
-    hostNumber: '',
-    countryCodeHint: 'Include country code without + (e.g. 91XXXXXXXXXX)',
   },
 
   languages: {
@@ -109,6 +101,5 @@ export const weddingConfig = {
     { label: 'Our Story', hindiLabel: 'परिचय', href: '#couple' },
     { label: 'Events', hindiLabel: 'समारोह', href: '#events' },
     { label: 'Venue', hindiLabel: 'विवाह स्थल', href: '#venue' },
-    { label: 'RSVP', hindiLabel: 'प्रत्युत्तर', href: '#rsvp' },
   ],
 };
