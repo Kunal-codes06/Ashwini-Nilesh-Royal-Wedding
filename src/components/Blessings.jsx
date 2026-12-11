@@ -71,8 +71,15 @@ export default function Blessings() {
             </p>
             <p>
               ईश्वर की असीम कृपा एवं बड़ों के आशीर्वाद से
-              <br className="hidden sm:inline" /> हम आपको निलेश एवं अश्विनी के शुभ विवाह
-              <br className="hidden sm:inline" /> समारोह में सादर आमंत्रित करते हैं।
+              <br className="hidden sm:inline" /> हम आपको{' '}
+              <span className="font-semibold text-[#E7C98B]">
+                निलेश रामभाऊ जी सांबारे
+              </span>{' '}
+              एवं{' '}
+              <span className="font-semibold text-[#E7C98B]">
+                अश्विनी प्रभाकरराव जी वंजारी
+              </span>
+              <br className="hidden sm:inline" /> के शुभ विवाह समारोह में सादर आमंत्रित करते हैं।
             </p>
             <p className="text-[#FFF8EA]/85">
               आपकी उपस्थिति हमारे लिए सौभाग्य और आनंद का विषय होगी।

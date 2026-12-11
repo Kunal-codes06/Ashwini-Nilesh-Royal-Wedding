@@ -99,15 +99,15 @@ export default function WeddingEvents() {
       id="events"
       className="relative overflow-hidden bg-gradient-to-b from-[#260711] via-[#400819] to-[#260711] px-4 py-20 sm:px-6 sm:py-24"
     >
-      <div className="mx-auto max-w-6xl">
+      <div className="mx-auto max-w-5xl">
         <SectionHeading
           eyebrow="Royal Festivities • मांगलिक कार्यक्रम"
           title="Wedding Ceremonies"
           hindiTitle="विवाह उत्सव के कार्यक्रम"
-          subtitle="Three sacred celebrations woven together in love, blessings, and tradition."
+          subtitle="Four auspicious celebrations woven together in love, blessings, and tradition."
         />
 
-        <div className="grid grid-cols-1 gap-7 md:grid-cols-2 lg:grid-cols-3">
+        <div className="grid grid-cols-1 gap-7 md:grid-cols-2">
           {weddingEvents.map((event, index) => (
             <EventCard key={event.id} event={event} index={index} />
           ))}

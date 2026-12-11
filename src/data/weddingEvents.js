@@ -1,27 +1,44 @@
 /**
  * Wedding Events Configuration
- * Displays ONLY the three confirmed royal celebrations:
- * 1. Haldi Ceremony (Date & Venue only — no time displayed)
- * 2. Wedding Ceremony
- * 3. Reception Ceremony
+ * Displays ONLY the confirmed royal celebrations:
+ * 1. Groom's Haldi (10 February 2027 — At Home, Pandhurna, no time displayed)
+ * 2. Bride's Haldi (10 February 2027 — At Home, Shendurjana Ghat, no time displayed)
+ * 3. Wedding Ceremony (11 February 2027 | 11:03 AM)
+ * 4. Reception Ceremony (12 February 2027 | 6:00 PM)
  */
 
 export const weddingEvents = [
   {
-    id: 'haldi',
-    titleEnglish: 'Haldi Ceremony',
-    titleHindi: 'हल्दी समारोह',
+    id: 'groom-haldi',
+    titleEnglish: "Groom's Haldi",
+    titleHindi: 'वर हल्दी समारोह (निलेश रामभाऊ जी सांबारे)',
     iconName: 'Sun',
     accentColor: '#E7C98B',
     image: '/images/events/haldi.svg',
-    imageAlt: 'Traditional royal Haldi ceremony setup with golden turmeric and marigold blooms',
+    imageAlt: "Traditional royal Groom's Haldi ceremony setup with golden turmeric and marigolds",
     description:
-      'An auspicious day bathed in golden turmeric, fragrant rose water, marigold blooms, and joyful family blessings.',
+      'An auspicious Haldi celebration for the groom bathed in golden turmeric, marigold blooms, and warm family blessings.',
     hindiDescription:
-      'गेंदे के फूलों, चंदन और हल्दी के मंगल स्पर्श से सजा खुशियों भरा शुभ उत्सव।',
+      'गेंदे के फूलों, चंदन और हल्दी के मंगल स्पर्श से सजा वर पक्ष का शुभ उत्सव।',
     date: '10 February 2027',
     time: '',
-    venue: 'Gandhi Ward, Pandhurna.',
+    venue: 'At Home, Pandhurna',
+  },
+  {
+    id: 'bride-haldi',
+    titleEnglish: "Bride's Haldi",
+    titleHindi: 'वधू हल्दी समारोह (अश्विनी प्रभाकरराव जी वंजारी)',
+    iconName: 'Sun',
+    accentColor: '#E7C98B',
+    image: '/images/events/haldi.svg',
+    imageAlt: "Traditional royal Bride's Haldi ceremony setup with golden turmeric and marigolds",
+    description:
+      'An auspicious Haldi celebration for the bride filled with sacred turmeric, rose petals, and joyful family traditions.',
+    hindiDescription:
+      'हल्दी, पुष्प वर्षा और अपनों के स्नेह से सजा वधू पक्ष का पावन उत्सव।',
+    date: '10 February 2027',
+    time: '',
+    venue: 'At Home, Shendurjana Ghat',
   },
   {
     id: 'wedding',

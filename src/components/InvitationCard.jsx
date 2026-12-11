@@ -48,9 +48,9 @@ function drawCornerFloral(ctx, x, y, scaleX, scaleY) {
 }
 
 /**
- * Generates a high-resolution (1080x1620) Soft Pastel Pink (#FCE4EC)
- * Wedding Invitation Card PNG with pure black (#000000) royal serif typography
- * and complete Haldi, Wedding, and Reception schedules.
+ * Generates a high-resolution (1080x1780) Soft Pastel Pink (#FCE4EC)
+ * Wedding Invitation Card PNG with pure black (#000000) royal serif typography,
+ * exact Hindi couple names, separate Groom's Haldi & Bride's Haldi, Wedding, and Reception.
  */
 async function generateRoyalInvitationPng() {
   if (document.fonts?.ready) {
@@ -58,14 +58,14 @@ async function generateRoyalInvitationPng() {
   }
 
   const width = 1080;
-  const height = 1620;
+  const height = 1780;
   const canvas = document.createElement('canvas');
   canvas.width = width;
   canvas.height = height;
   const ctx = canvas.getContext('2d');
 
   // Soft pastel pink (#FCE4EC) subtle luxury card background
-  const bgGrad = ctx.createRadialGradient(width / 2, height * 0.36, 90, width / 2, height / 2, 980);
+  const bgGrad = ctx.createRadialGradient(width / 2, height * 0.35, 90, width / 2, height / 2, 1060);
   bgGrad.addColorStop(0, '#FFF1F6');
   bgGrad.addColorStop(0.55, '#FCE4EC');
   bgGrad.addColorStop(1, '#F7D4E0');
@@ -74,7 +74,7 @@ async function generateRoyalInvitationPng() {
 
   // Subtle watermark floral mandala behind couple header
   ctx.save();
-  ctx.translate(width / 2, 470);
+  ctx.translate(width / 2, 465);
   ctx.strokeStyle = 'rgba(186, 128, 147, 0.16)';
   ctx.lineWidth = 1.5;
   for (let i = 0; i < 16; i++) {
@@ -110,13 +110,13 @@ async function generateRoyalInvitationPng() {
   ctx.strokeStyle = 'rgba(168, 120, 50, 0.42)';
   ctx.lineWidth = 2.2;
   ctx.beginPath();
-  ctx.moveTo(106, 1510);
+  ctx.moveTo(106, 1670);
   ctx.lineTo(106, 395);
   ctx.quadraticCurveTo(106, 200, 326, 180);
   ctx.quadraticCurveTo(445, 165, 540, 108);
   ctx.quadraticCurveTo(635, 165, 754, 180);
   ctx.quadraticCurveTo(974, 200, 974, 395);
-  ctx.lineTo(974, 1510);
+  ctx.lineTo(974, 1670);
   ctx.closePath();
   ctx.stroke();
   ctx.restore();
@@ -127,58 +127,71 @@ async function generateRoyalInvitationPng() {
 
   // Top Sacred Invocation
   ctx.font = '600 28px "Noto Serif Devanagari", Georgia, serif';
-  ctx.fillText(weddingConfig.sacredInvocation, width / 2, 240, width - 220);
+  ctx.fillText(weddingConfig.sacredInvocation, width / 2, 232, width - 220);
 
   ctx.font = '600 20px "Cinzel", Georgia, serif';
-  ctx.fillText('ROYAL WEDDING INVITATION', width / 2, 296, width - 220);
+  ctx.fillText('ROYAL WEDDING INVITATION', width / 2, 286, width - 220);
 
   // Ornamental Divider Line with Center Diamond
   ctx.strokeStyle = 'rgba(168, 120, 50, 0.8)';
   ctx.lineWidth = 1.6;
   ctx.beginPath();
-  ctx.moveTo(330, 332);
-  ctx.lineTo(520, 332);
-  ctx.moveTo(560, 332);
-  ctx.lineTo(750, 332);
+  ctx.moveTo(330, 322);
+  ctx.lineTo(520, 322);
+  ctx.moveTo(560, 322);
+  ctx.lineTo(750, 322);
   ctx.stroke();
 
   ctx.fillStyle = '#B8863B';
   ctx.beginPath();
-  ctx.moveTo(540, 322);
-  ctx.lineTo(550, 332);
-  ctx.lineTo(540, 342);
-  ctx.lineTo(530, 332);
+  ctx.moveTo(540, 312);
+  ctx.lineTo(550, 322);
+  ctx.lineTo(540, 332);
+  ctx.lineTo(530, 322);
   ctx.closePath();
   ctx.fill();
 
   // Couple First Names (Groom First, Royal Serif — no cursive)
   ctx.fillStyle = '#000000';
-  ctx.font = '700 66px "Cinzel", "Playfair Display", Georgia, serif';
-  ctx.fillText(weddingConfig.couple.groom.firstName.toUpperCase(), width / 2, 412, width - 220);
+  ctx.font = '700 64px "Cinzel", "Playfair Display", Georgia, serif';
+  ctx.fillText(weddingConfig.couple.groom.firstName.toUpperCase(), width / 2, 400, width - 220);
 
-  ctx.font = '600 38px "Playfair Display", "Cormorant Garamond", Georgia, serif';
-  ctx.fillText('&', width / 2, 464);
+  ctx.font = '600 36px "Playfair Display", "Cormorant Garamond", Georgia, serif';
+  ctx.fillText('&', width / 2, 448);
 
-  ctx.font = '700 66px "Cinzel", "Playfair Display", Georgia, serif';
-  ctx.fillText(weddingConfig.couple.bride.firstName.toUpperCase(), width / 2, 532, width - 220);
+  ctx.font = '700 64px "Cinzel", "Playfair Display", Georgia, serif';
+  ctx.fillText(weddingConfig.couple.bride.firstName.toUpperCase(), width / 2, 514, width - 220);
 
-  // Full Names (Groom First, Pure Black)
-  ctx.font = '600 23px "Cinzel", Georgia, serif';
-  ctx.fillText(`Groom: ${weddingConfig.couple.groom.fullName}`, width / 2, 598, width - 220);
-  ctx.fillText(`Bride: ${weddingConfig.couple.bride.fullName}`, width / 2, 636, width - 220);
+  // Full English & Hindi Names (Groom First, Pure Black)
+  ctx.font = '600 21px "Cinzel", Georgia, serif';
+  ctx.fillText(`Groom: ${weddingConfig.couple.groom.fullName}`, width / 2, 574, width - 220);
+
+  ctx.font = '600 22px "Noto Serif Devanagari", serif';
+  ctx.fillText(`वर: ${weddingConfig.couple.groom.hindiName}`, width / 2, 608, width - 220);
+
+  ctx.font = '600 21px "Cinzel", Georgia, serif';
+  ctx.fillText(`Bride: ${weddingConfig.couple.bride.fullName}`, width / 2, 650, width - 220);
+
+  ctx.font = '600 22px "Noto Serif Devanagari", serif';
+  ctx.fillText(`वधू: ${weddingConfig.couple.bride.hindiName}`, width / 2, 684, width - 220);
 
   // Auspicious Hindi Title
-  ctx.font = '700 32px "Noto Serif Devanagari", serif';
-  ctx.fillText(weddingConfig.auspiciousTitleHindi, width / 2, 698, width - 220);
+  ctx.font = '700 30px "Noto Serif Devanagari", serif';
+  ctx.fillText(weddingConfig.auspiciousTitleHindi, width / 2, 744, width - 220);
 
   // English & Hindi Invitation Messages
-  ctx.font = '500 24px "Cormorant Garamond", Georgia, serif';
-  ctx.fillText('With the blessings of the Almighty and our elders,', width / 2, 752, width - 220);
-  ctx.fillText('we cordially invite you to grace our wedding celebration.', width / 2, 786, width - 220);
+  ctx.font = '500 23px "Cormorant Garamond", Georgia, serif';
+  ctx.fillText('With the blessings of the Almighty and our elders,', width / 2, 792, width - 220);
+  ctx.fillText('we cordially invite you to grace our wedding celebration.', width / 2, 824, width - 220);
 
-  ctx.font = '500 21px "Noto Serif Devanagari", serif';
-  ctx.fillText('ईश्वर की असीम कृपा एवं बड़ों के आशीर्वाद से', width / 2, 838, width - 220);
-  ctx.fillText('निलेश एवं अश्विनी के शुभ विवाह में सादर आमंत्रण।', width / 2, 872, width - 220);
+  ctx.font = '500 19px "Noto Serif Devanagari", serif';
+  ctx.fillText('ईश्वर की असीम कृपा एवं बड़ों के आशीर्वाद से', width / 2, 872, width - 220);
+  ctx.fillText(
+    `${weddingConfig.couple.groom.hindiName} एवं ${weddingConfig.couple.bride.hindiName} के शुभ विवाह में सादर आमंत्रण।`,
+    width / 2,
+    904,
+    width - 230
+  );
 
   // Helper to draw a ceremony box cleanly
   const drawCeremonyBox = (y, boxHeight, heading, lines) => {
@@ -189,28 +202,33 @@ async function generateRoyalInvitationPng() {
     ctx.strokeRect(145, y, width - 290, boxHeight);
 
     ctx.fillStyle = '#000000';
-    ctx.font = '700 22px "Cinzel", Georgia, serif';
-    ctx.fillText(heading, width / 2, y + 42, width - 330);
+    ctx.font = '700 21px "Cinzel", Georgia, serif';
+    ctx.fillText(heading, width / 2, y + 40, width - 330);
 
     ctx.font = '600 21px "Cormorant Garamond", Georgia, serif';
     lines.forEach((line, idx) => {
-      ctx.fillText(line, width / 2, y + 82 + idx * 32, width - 330);
+      ctx.fillText(line, width / 2, y + 78 + idx * 31, width - 330);
     });
   };
 
-  // 1. Haldi (Date & Venue ONLY — NO time)
-  drawCeremonyBox(915, 118, 'HALDI  •  10 FEBRUARY 2027', [
-    'Venue: Gandhi Ward, Pandhurna.',
+  // 1. Groom's Haldi (Date & Location ONLY — NO time)
+  drawCeremonyBox(942, 114, "GROOM'S HALDI  •  10 FEBRUARY 2027", [
+    'Location: At Home, Pandhurna',
   ]);
 
-  // 2. Wedding (Date, Time & Complete Venue Address)
-  drawCeremonyBox(1055, 152, 'WEDDING  •  11 FEBRUARY 2027  |  11:03 AM', [
+  // 2. Bride's Haldi (Date & Location ONLY — NO time)
+  drawCeremonyBox(1076, 114, "BRIDE'S HALDI  •  10 FEBRUARY 2027", [
+    'Location: At Home, Shendurjana Ghat',
+  ]);
+
+  // 3. Wedding (Date, Time & Complete Venue Address)
+  drawCeremonyBox(1210, 146, 'WEDDING  •  11 FEBRUARY 2027  |  11:03 AM', [
     'Venue: Deendayal Hall, Nagar Palika School No. 02,',
     'Pusla Road, Shendurjana Ghat.',
   ]);
 
-  // 3. Reception (Date, Time & Complete Venue Address)
-  drawCeremonyBox(1229, 152, 'RECEPTION  •  12 FEBRUARY 2027  |  6:00 PM', [
+  // 4. Reception (Date, Time & Complete Venue Address)
+  drawCeremonyBox(1376, 146, 'RECEPTION  •  12 FEBRUARY 2027  |  6:00 PM', [
     'Venue: Dhanush Evershine Lawn, Bhopal Road,',
     'Pandhurna.',
   ]);
@@ -218,7 +236,7 @@ async function generateRoyalInvitationPng() {
   // Tagline Footer
   ctx.fillStyle = '#000000';
   ctx.font = 'italic 600 24px "Cormorant Garamond", Georgia, serif';
-  ctx.fillText(weddingConfig.tagline, width / 2, 1455, width - 240);
+  ctx.fillText(weddingConfig.tagline, width / 2, 1594, width - 240);
 
   return new Promise((resolve) => {
     canvas.toBlob((blob) => resolve(blob), 'image/png');
@@ -228,7 +246,7 @@ async function generateRoyalInvitationPng() {
 /**
  * Downloadable & Shareable Digital Wedding Invitation Card Section.
  * Card surface uses soft pastel pink (#FCE4EC), pure black (#000000) non-cursive
- * royal serif typography, and full Haldi, Wedding, and Reception schedules.
+ * royal serif typography, exact Hindi names, and separate Groom & Bride Haldi details.
  */
 export default function InvitationCard() {
   const [isDownloading, setIsDownloading] = useState(false);
@@ -427,9 +445,23 @@ export default function InvitationCard() {
               <span>{weddingConfig.couple.bride.firstName}</span>
             </h3>
 
-            <div className="mt-4 flex flex-col items-center justify-center gap-1 font-display text-xs font-semibold tracking-[0.08em] text-[#000000] sm:text-sm">
-              <span>Groom: {weddingConfig.couple.groom.fullName}</span>
-              <span>Bride: {weddingConfig.couple.bride.fullName}</span>
+            <div className="mt-4 flex flex-col items-center justify-center gap-2 text-[#000000]">
+              <div>
+                <p className="font-display text-xs font-semibold tracking-[0.08em] text-[#000000] sm:text-sm">
+                  Groom: {weddingConfig.couple.groom.fullName}
+                </p>
+                <p className="font-hindi text-sm font-semibold text-[#000000]">
+                  वर: {weddingConfig.couple.groom.hindiName}
+                </p>
+              </div>
+              <div>
+                <p className="font-display text-xs font-semibold tracking-[0.08em] text-[#000000] sm:text-sm">
+                  Bride: {weddingConfig.couple.bride.fullName}
+                </p>
+                <p className="font-hindi text-sm font-semibold text-[#000000]">
+                  वधू: {weddingConfig.couple.bride.hindiName}
+                </p>
+              </div>
             </div>
 
             <p className="mt-4 font-hindi text-xl font-bold text-[#000000]">
@@ -443,10 +475,11 @@ export default function InvitationCard() {
             <p className="mx-auto mt-2 max-w-md font-hindi text-sm font-medium leading-relaxed text-[#000000]">
               ईश्वर की असीम कृपा एवं बड़ों के आशीर्वाद से
               <br />
-              निलेश एवं अश्विनी के शुभ विवाह में सादर आमंत्रण।
+              {weddingConfig.couple.groom.hindiName} एवं {weddingConfig.couple.bride.hindiName} के शुभ
+              विवाह में सादर आमंत्रण।
             </p>
 
-            {/* Three Confirmed Ceremonies (Haldi without time, Wedding, Reception) */}
+            {/* Four Confirmed Ceremonies (Separate Groom's Haldi & Bride's Haldi without time, Wedding, Reception) */}
             <div className="mx-auto mt-6 space-y-3 text-[#000000]">
               {weddingEvents.map((ev) => (
                 <div
@@ -458,7 +491,7 @@ export default function InvitationCard() {
                     {ev.time ? ` | ${ev.time}` : ''}
                   </p>
                   <p className="mt-1 font-serif text-sm font-semibold leading-snug text-[#000000] sm:text-base">
-                    Venue: {ev.venue}
+                    {ev.id.includes('haldi') ? `Location: ${ev.venue}` : `Venue: ${ev.venue}`}
                   </p>
                 </div>
               ))}
